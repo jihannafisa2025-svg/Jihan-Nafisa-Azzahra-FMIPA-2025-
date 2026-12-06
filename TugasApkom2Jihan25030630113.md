@@ -1,4 +1,5 @@
-﻿# Pendahuluan dan Pengenalan Cara Kerja EMT
+{% raw %}
+# Pendahuluan dan Pengenalan Cara Kerja EMT
 Selamat datang! Ini adalah pengantar pertama ke Euler Math Toolbox (disingkat EMT
 atau Euler). EMT adalah sistem terintegrasi yang merupakan perpaduan kernel
 numerik Euler dan program komputer aljabar Maxima.
@@ -1209,5 +1210,5 @@ Tanda titik dua di akhir perintah menyisipkan grafik ke notebook.
 EMT menggabungkan komputasi numerik cepat dan simbolik eksak (Maxima)
 dalam satu notebook. Perintah dasar, satuan, matriks, bilangan kompleks,
 matematika simbolik, grafik, dan analisis numerik sudah dicoba di atas.
-
+{% endraw %}
 
