@@ -1,4 +1,5 @@
-﻿# EMT untuk Perhitungan Aljabar
+{% raw %}
+# EMT untuk Perhitungan Aljabar
 Pada notebook ini Anda belajar menggunakan EMT untuk melakukan berbagai perhitungan
 terkait dengan materi atau topik dalam Aljabar. Kegiatan yang harus Anda lakukan adalah
 sebagai berikut:
@@ -4158,5 +4159,5 @@ $$\left[ x^3-11\,x^2+56\,x-256 , 1260 \right] $$Hanya pembagian oleh x - 2 yang 
 Sisa -36 dan 1260 menunjukkan bahwa x + 1 dan x + 5 bukan faktor. Hasil bagi x^3 -
 4x^2 - 7x + 10 selanjutnya difaktorkan menjadi (x - 5)(x - 1)(x + 2), yang cocok
 dengan Grafik 2.
-
+{% endraw %}
 
