@@ -1,4 +1,5 @@
-﻿# TugasApkom7&8Jihan25030630113
+{% raw %}
+ # TugasApkom7&8Jihan25030630113
 Catatan Praktikum: Menggambar Plot 3D dengan EMT Nama : Jihan Nafisa
 Azzahra NIM  : 25030630113
 
@@ -2077,3 +2078,4 @@ yang berpusat di (2,4,9). Pada EMT kita menandai kedua jejak dengan pita level p
 Penjelasan hasil: dua nilai yang dihasilkan perintah pertama adalah 3,3166 dan 4,4721. Pada
 bola tampak dua cincin merah, yaitu pita z antara -0,1 sampai 0,1 dan antara 8,9 sampai 9,1.
 Cincin bawah lebih ke
+{% endraw %}
