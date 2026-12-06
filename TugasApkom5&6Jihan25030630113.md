@@ -1,4 +1,5 @@
-﻿# Menggambar Grafik 2D dengan EMT
+{% raw %}
+# Menggambar Grafik 2D dengan EMT
 Notebook ini menjelaskan cara menggambar berbagai kurva dan grafik 2D
 dengan software EMT. EMT menyediakan fungsi plot2d() untuk menggambar
 berbagai kurva dan grafik dua dimensi (2D).
@@ -2688,5 +2689,5 @@ f(x)); (2) kurva parametrik, kurva kutub, dan kurva kompleks dapat digambar deng
 membangkitkan vektor titik; (3) daerah di bidang dapat digambar dengan garis level atau
 poligon terisi; dan (4) perbandingan beberapa kurva (misalnya fungsi dan turunannya,
 atau fungsi dan aproksimasi Taylor) mudah dilakukan dengan &gt;add dan labelbox.
-
+{% endraw %}
 
