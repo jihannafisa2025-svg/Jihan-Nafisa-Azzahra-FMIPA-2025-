@@ -1,0 +1,5454 @@
+\documentclass{article}
+
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\eulerheading{EMT untuk Perhitungan Aljabar}
+\begin{eulercomment}
+Pada notebook ini Anda belajar menggunakan EMT untuk melakukan berbagai perhitungan
+terkait dengan materi atau topik dalam Aljabar. Kegiatan yang harus Anda lakukan adalah
+sebagai berikut:
+
+- Membaca secara cermat dan teliti notebook ini;\\
+- Menerjemahkan teks bahasa Inggris ke bahasa Indonesia;\\
+- Mencoba contoh-contoh perhitungan (perintah EMT) dengan cara meng-ENTER setiap
+perintah EMT yang ada (pindahkan kursor ke baris perintah)\\
+- Jika perlu Anda dapat memodifikasi perintah yang ada dan memberikan
+keterangan/penjelasan tambahan terkait hasilnya.\\
+- Menyisipkan baris-baris perintah baru untuk mengerjakan soal-soal Aljabar dari file
+PDF yang saya berikan;\\
+- Memberi catatan hasilnya.\\
+- Jika perlu tuliskan soalnya pada teks notebook (menggunakan format LaTeX).\\
+- Gunakan tampilan hasil semua perhitungan yang eksak atau simbolik dengan format
+LaTeX. (Seperti contoh-contoh pada notebook ini.)
+
+\end{eulercomment}
+\eulersubheading{Contoh pertama}
+\begin{eulercomment}
+Menyederhanakan bentuk aljabar:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+6x^{-3}y^5\times -7x^2y^{-9}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerprompt}
+>$&6*x^(-3)*y^5*-7*x^2*y^(-9)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+-\frac{42}{x\,y^4}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Menjabarkan:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(6x^{-3}+y^5)(-7x^2-y^{-9})
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&showev('expand((6*x^(-3)+y^5)*(-7*x^2-y^(-9))))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it expand}\left(\left(-\frac{1}{y^9}-7\,x^2\right)\,\left(y^5+
+ \frac{6}{x^3}\right)\right)=-7\,x^2\,y^5-\frac{1}{y^4}-\frac{6}{x^3
+ \,y^9}-\frac{42}{x}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{Baris Perintah}
+\begin{eulercomment}
+Baris perintah di Euler terdiri dari satu atau beberapa perintah Euler
+yang diikuti oleh tanda titik koma ";" atau tanda koma ",". Tanda
+titik koma mencegah pencetakan/penampilan hasil. Tanda koma setelah
+perintah terakhir dapat dihilangkan.
+
+Baris perintah berikut hanya akan mencetak hasil dari ekspresi
+tersebut, bukan hasil penetapan nilai (*assignments*) atau perintah
+formatnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>r:=2; h:=4; pi*r^2*h/3
+\end{eulerprompt}
+\begin{euleroutput}
+  16.7551608191
+\end{euleroutput}
+\begin{eulercomment}
+Perintah-perintah harus dipisahkan dengan spasi. Baris perintah
+berikut akan mencetak kedua hasilnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>pi*2*r*h, %+2*pi*r*h // Ingat tanda % menyatakan hasil perhitungan terakhir sebelumnya
+\end{eulerprompt}
+\begin{euleroutput}
+  50.2654824574
+  100.530964915
+\end{euleroutput}
+\begin{eulercomment}
+Baris perintah dieksekusi sesuai urutan saat pengguna menekan tombol
+*return* (Enter). Jadi, Anda akan mendapatkan nilai baru setiap kali
+mengeksekusi baris kedua.
+\end{eulercomment}
+\begin{eulerprompt}
+>x := 1;
+>x := cos(x) // nilai cosinus (x dalam radian)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.540302305868
+\end{euleroutput}
+\begin{eulerprompt}
+>x := cos(x)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.857553215846
+\end{euleroutput}
+\begin{eulercomment}
+Jika dua baris dihubungkan dengan "...", kedua baris tersebut akan
+selalu dieksekusi secara bersamaan.
+\end{eulercomment}
+\begin{eulerprompt}
+>x := 1.5; ...
+>x := (x+2/x)/2, x := (x+2/x)/2, x := (x+2/x)/2, 
+\end{eulerprompt}
+\begin{euleroutput}
+  1.41666666667
+  1.41421568627
+  1.41421356237
+\end{euleroutput}
+\begin{eulercomment}
+Ini juga merupakan cara yang baik untuk membagi perintah yang panjang
+menjadi dua baris atau lebih. Anda dapat menekan **Ctrl+Enter** (atau
+Ctrl+Return) untuk membagi satu baris menjadi dua pada posisi kursor
+saat ini, atau **Ctrl+Backspace** untuk menggabungkan kembali
+baris-baris tersebut.
+
+Untuk melipat semua baris ganda (*multi-lines*), tekan **Ctrl+L**.
+Setelah itu, baris-baris berikutnya hanya akan terlihat jika salah
+satunya sedang aktif/dipilih (*focus*). Untuk melipat satu baris ganda
+tertentu saja, awali baris pertama dengan "\%+".
+\end{eulercomment}
+\begin{eulerprompt}
+>%+ x=4+5; ...
+\end{eulerprompt}
+\begin{eulercomment}
+Baris yang diawali dengan `\%\%` akan sepenuhnya tidak terlihat
+(*invisible*).
+\end{eulercomment}
+\begin{euleroutput}
+  81
+\end{euleroutput}
+\begin{eulercomment}
+Euler mendukung perulangan (*loops*) dalam baris perintah, selama
+perulangan tersebut muat dalam satu baris tunggal atau satu baris
+ganda (*multi-line*). Dalam program, pembatasan ini tentu saja tidak
+berlaku. Untuk informasi lebih lanjut, silakan baca pengantar berikut.
+\end{eulercomment}
+\begin{eulerprompt}
+>x=1; for i=1 to 5; x := (x+2/x)/2, end; // menghitung akar 2
+\end{eulerprompt}
+\begin{euleroutput}
+  1.5
+  1.41666666667
+  1.41421568627
+  1.41421356237
+  1.41421356237
+\end{euleroutput}
+\begin{eulercomment}
+Penggunaan baris ganda (*multi-line*) diperbolehkan. Pastikan baris
+tersebut diakhiri dengan `" ..."`.
+\end{eulercomment}
+\begin{eulerprompt}
+>x := 1.5; // komentar ditulis di sini sebelum tanda ...
+>repeat xnew:=(x+2/x)/2; until xnew~=x; ...
+>   x := xnew; ...
+>end; ...
+>x,
+\end{eulerprompt}
+\begin{euleroutput}
+  1.41421356237
+\end{euleroutput}
+\begin{eulercomment}
+Struktur kondisi (*conditional structures*) juga dapat berfungsi.
+\end{eulercomment}
+\begin{eulerprompt}
+>if E^pi>pi^E; then "Thought so!", endif;
+\end{eulerprompt}
+\begin{euleroutput}
+  Thought so!
+\end{euleroutput}
+\begin{eulercomment}
+Saat Anda mengeksekusi suatu perintah, kursor dapat berada di posisi
+mana saja pada baris perintah tersebut. Anda dapat kembali ke perintah
+sebelumnya atau berpindah ke perintah berikutnya menggunakan tombol
+panah. Atau, Anda dapat mengklik bagian komentar di atas perintah
+untuk berpindah ke perintah tersebut.
+
+Saat Anda menggerakkan kursor di sepanjang baris, pasangan tanda
+kurung siku `[]` atau tanda kurung biasa `()` yang membuka dan menutup
+akan tersorot secara otomatis. Perhatikan juga baris status (*status
+line*). Setelah tanda kurung buka dari fungsi `sqrt()`, baris status
+akan menampilkan teks bantuan untuk fungsi tersebut. Eksekusi perintah
+tersebut dengan menekan tombol *return* (Enter).
+\end{eulercomment}
+\begin{eulerprompt}
+>sqrt(sin(10°)/cos(20°))
+\end{eulerprompt}
+\begin{euleroutput}
+  0.429875017772
+\end{euleroutput}
+\begin{eulercomment}
+Untuk melihat bantuan (*help*) terkait perintah terbaru, buka jendela
+bantuan dengan menekan **F1**. Di sana, Anda dapat memasukkan teks
+untuk dicari. Jika baris pencarian kosong, bantuan mengenai cara
+penggunaan jendela bantuan itu sendiri yang akan ditampilkan. Anda
+dapat menekan **Escape** untuk menghapus teks pada baris pencarian,
+atau untuk menutup jendela bantuan.
+
+Anda juga dapat mengklik dua kali pada perintah mana saja untuk
+membuka bantuan khusus untuk perintah tersebut. Coba klik dua kali
+pada perintah `exp` di baris perintah di bawah ini.
+\end{eulercomment}
+\begin{eulerprompt}
+>exp(log(2.5))
+\end{eulerprompt}
+\begin{euleroutput}
+  2.5
+\end{euleroutput}
+\begin{eulercomment}
+Anda juga dapat melakukan penyalinan dan penempelan (*copy and paste*)
+di Euler. Gunakan **Ctrl+C** dan **Ctrl+V** untuk melakukan hal ini.
+Untuk menandai teks, seret mouse atau gunakan tombol **Shift**
+bersamaan dengan tombol panah mana saja. Selain itu, Anda juga dapat
+menyalin tanda kurung yang sedang tersorot.
+\end{eulercomment}
+\begin{eulercomment}
+
+\end{eulercomment}
+\eulersubheading{Sintaks Dasar}
+\begin{eulercomment}
+Euler mengenal fungsi-fungsi matematika yang umum. Seperti yang telah Anda lihat di
+atas, fungsi trigonometri dapat bekerja dalam radian maupun derajat. Untuk mengonversi
+ke derajat, tambahkan simbol derajat (dengan tombol F7) pada nilainya, atau gunakan
+fungsi rad(x). Fungsi akar kuadrat disebut sqrt di Euler. Tentu saja, x\textasciicircum{}(1/2) juga
+dapat digunakan.
+
+Untuk menetapkan variabel, gunakan "=" atau ":=". Demi kejelasan, pengantar ini
+menggunakan bentuk yang kedua. Spasi tidak berpengaruh, tetapi spasi antarperintah
+diharapkan ada. Beberapa perintah dalam satu baris dipisahkan dengan "," atau ";".
+Tanda titik koma menekan keluaran perintah. Di akhir baris perintah, tanda ","
+diasumsikan ada jika ";" tidak ditulis.
+\end{eulercomment}
+\begin{eulerprompt}
+>g:=9.81; t:=2.5; 1/2*g*t^2
+\end{eulerprompt}
+\begin{euleroutput}
+  30.65625
+\end{euleroutput}
+\begin{eulercomment}
+EMT menggunakan sintaks pemrograman untuk ekspresi. Untuk memasukkan
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+e^2 \cdot \left( \frac{1}{3+4 \log(0.6)}+\frac{1}{7} \right)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Anda harus memasang tanda kurung yang benar dan menggunakan / untuk pecahan.
+Perhatikan tanda kurung yang disorot sebagai bantuan. Perhatikan bahwa konstanta Euler
+e dinamai E di EMT.
+\end{eulercomment}
+\begin{eulerprompt}
+>E^2*(1/(3+4*log(0.6))+1/7)
+\end{eulerprompt}
+\begin{euleroutput}
+  8.77908249441
+\end{euleroutput}
+\begin{eulercomment}
+Untuk menghitung ekspresi yang rumit seperti
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\left(\frac{\frac17 + \frac18 + 2}{\frac13 + \frac12}\right)^2 \pi
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Anda perlu memasukkannya dalam bentuk satu baris (line form).
+\end{eulercomment}
+\begin{eulerprompt}
+>((1/7 + 1/8 + 2) / (1/3 + 1/2))^2 * pi
+\end{eulerprompt}
+\begin{euleroutput}
+  23.2671801626
+\end{euleroutput}
+\begin{eulercomment}
+Pasanglah tanda kurung dengan hati-hati di sekeliling sub-ekspresi yang harus dihitung
+terlebih dahulu. EMT membantu Anda dengan menyorot ekspresi yang diselesaikan oleh
+tanda kurung penutup. Anda juga harus menuliskan nama "pi" untuk huruf Yunani pi.
+
+Hasil perhitungan ini berupa bilangan floating point (titik mengambang). Secara
+default bilangan ini dicetak dengan ketelitian sekitar 12 digit. Pada baris perintah
+berikut, kita juga belajar bagaimana merujuk hasil sebelumnya dalam baris yang sama.
+\end{eulercomment}
+\begin{eulerprompt}
+>1/3+1/7, fraction %
+\end{eulerprompt}
+\begin{euleroutput}
+  0.47619047619
+  10/21
+\end{euleroutput}
+\begin{eulercomment}
+Perintah Euler dapat berupa ekspresi atau perintah primitif. Ekspresi tersusun dari
+operator dan fungsi. Jika perlu, ekspresi harus memuat tanda kurung untuk memaksa
+urutan eksekusi yang benar. Jika ragu, memasang tanda kurung adalah ide yang baik.
+Perhatikan bahwa EMT menampilkan pasangan tanda kurung buka dan tutup saat Anda
+menyunting baris perintah.
+\end{eulercomment}
+\begin{eulerprompt}
+>(cos(pi/4)+1)^3*(sin(pi/4)+1)^2
+\end{eulerprompt}
+\begin{euleroutput}
+  14.4978445072
+\end{euleroutput}
+\begin{eulercomment}
+Operator numerik Euler meliputi
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ + unary atau operator plus (tambah)
+ - unary atau operator minus (kurang)
+ *, /
+ . perkalian matriks
+ a^b pangkat untuk a positif atau b bilangan bulat (a**b juga dapat dipakai)
+ n! operator faktorial
+\end{eulerttcomment}
+\begin{eulercomment}
+
+dan masih banyak lagi.
+
+Berikut beberapa fungsi yang mungkin Anda perlukan. Masih banyak fungsi lainnya.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ sin,cos,tan,atan,asin,acos,rad,deg
+ log,exp,log10,sqrt,logbase
+ bin,logbin,logfac,mod,floor,ceil,round,abs,sign
+ conj,re,im,arg,conj,real,complex
+ beta,betai,gamma,complexgamma,ellrf,ellf,ellrd,elle
+ bitand,bitor,bitxor,bitnot
+\end{eulerttcomment}
+\begin{eulercomment}
+
+Beberapa perintah memiliki alias, misalnya ln untuk log.
+\end{eulercomment}
+\begin{eulerprompt}
+>ln(E^2), arctan(tan(0.5))
+\end{eulerprompt}
+\begin{euleroutput}
+  2
+  0.5
+\end{euleroutput}
+\begin{eulerprompt}
+>sin(30°)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.5
+\end{euleroutput}
+\begin{eulercomment}
+Pastikan menggunakan tanda kurung (kurung bulat) setiap kali ada keraguan tentang
+urutan eksekusi! Perintah berikut tidak sama dengan (2\textasciicircum{}3)\textasciicircum{}4, yang merupakan default
+untuk 2\textasciicircum{}3\textasciicircum{}4 di EMT (beberapa sistem numerik melakukannya dengan cara sebaliknya).
+\end{eulercomment}
+\begin{eulerprompt}
+>2^3^4, (2^3)^4, 2^(3^4)
+\end{eulerprompt}
+\begin{euleroutput}
+  2.41785163923e+24
+  4096
+  2.41785163923e+24
+\end{euleroutput}
+\eulersubheading{Bilangan Real}
+\begin{eulercomment}
+Tipe data utama di Euler adalah bilangan real. Bilangan real direpresentasikan dalam
+format IEEE dengan ketelitian sekitar 16 digit desimal.
+\end{eulercomment}
+\begin{eulerprompt}
+>longest 1/3
+\end{eulerprompt}
+\begin{euleroutput}
+       0.3333333333333333 
+\end{euleroutput}
+\begin{eulercomment}
+Representasi biner (dual) internalnya memakan 8 byte.
+\end{eulercomment}
+\begin{eulerprompt}
+>printdual(1/3)
+\end{eulerprompt}
+\begin{euleroutput}
+  1.0101010101010101010101010101010101010101010101010101*2^-2
+\end{euleroutput}
+\begin{eulerprompt}
+>printhex(1/3)
+\end{eulerprompt}
+\begin{euleroutput}
+  5.5555555555554*16^-1
+\end{euleroutput}
+\eulersubheading{String}
+\begin{eulercomment}
+String di Euler didefinisikan dengan "...".
+\end{eulercomment}
+\begin{eulerprompt}
+>"A string can contain anything."
+\end{eulerprompt}
+\begin{euleroutput}
+  A string can contain anything.
+\end{euleroutput}
+\begin{eulercomment}
+String dapat digabungkan dengan \textbar{} atau dengan +. Hal ini juga berlaku untuk bilangan,
+yang dalam kasus tersebut dikonversi menjadi string.
+\end{eulercomment}
+\begin{eulerprompt}
+>"The area of the circle with radius " + 2 + " cm is " + pi*4 + " cm^2."
+\end{eulerprompt}
+\begin{euleroutput}
+  The area of the circle with radius 2 cm is 12.5663706144 cm^2.
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi print juga mengonversi bilangan menjadi string. Fungsi ini dapat menerima
+banyaknya digit dan banyaknya tempat desimal (0 untuk keluaran padat), serta, secara
+opsional, satuan.
+\end{eulercomment}
+\begin{eulerprompt}
+>"Golden Ratio : " + print((1+sqrt(5))/2,5,0)
+\end{eulerprompt}
+\begin{euleroutput}
+  Golden Ratio : 1.61803
+\end{euleroutput}
+\begin{eulercomment}
+Ada string khusus none, yang tidak dicetak. String ini dikembalikan oleh beberapa
+fungsi ketika hasilnya tidak penting. (String ini dikembalikan secara otomatis jika
+fungsi tidak memiliki pernyataan return.)
+\end{eulercomment}
+\begin{eulerprompt}
+>none
+\end{eulerprompt}
+\begin{eulercomment}
+Untuk mengonversi string menjadi bilangan, cukup evaluasi string tersebut. Cara ini
+juga berlaku untuk ekspresi (lihat di bawah).
+\end{eulercomment}
+\begin{eulerprompt}
+>"1234.5"()
+\end{eulerprompt}
+\begin{euleroutput}
+  1234.5
+\end{euleroutput}
+\begin{eulercomment}
+Untuk mendefinisikan vektor string, gunakan notasi vektor [...].
+\end{eulercomment}
+\begin{eulerprompt}
+>v:=["affe","charlie","bravo"]
+\end{eulerprompt}
+\begin{euleroutput}
+  affe
+  charlie
+  bravo
+\end{euleroutput}
+\begin{eulercomment}
+Vektor string kosong dinyatakan dengan [none]. Vektor string dapat digabungkan.
+\end{eulercomment}
+\begin{eulerprompt}
+>w:=[none]; w|v|v
+\end{eulerprompt}
+\begin{euleroutput}
+  affe
+  charlie
+  bravo
+  affe
+  charlie
+  bravo
+\end{euleroutput}
+\begin{eulercomment}
+String dapat memuat karakter Unicode. Secara internal, string ini memuat kode UTF-8.
+Untuk membuat string seperti itu, gunakan u"..." dan salah satu entitas HTML.
+
+String Unicode dapat digabungkan seperti string lainnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>u"&alpha; = " + 45 + u"&deg;" // pdfLaTeX mungkin gagal menampilkan secara benar
+\end{eulerprompt}
+\begin{euleroutput}
+  α = 45°
+\end{euleroutput}
+\begin{eulercomment}
+I
+\end{eulercomment}
+\begin{eulercomment}
+﻿Pada komentar, entitas yang sama seperti α, β dan sebagainya dapat
+digunakan. Ini bisa menjadi alternatif cepat pengganti LaTeX. (Keterangan lebih lanjut
+tentang komentar ada di bawah).
+\end{eulercomment}
+\begin{eulercomment}
+Ada beberapa fungsi untuk membuat atau menganalisis string Unicode. Fungsi strtochar()
+akan mengenali string Unicode dan menerjemahkannya dengan benar.
+\end{eulercomment}
+\begin{eulerprompt}
+>v=strtochar(u"&Auml; is a German letter")
+\end{eulerprompt}
+\begin{euleroutput}
+  [196,  32,  105,  115,  32,  97,  32,  71,  101,  114,  109,  97,  110,
+  32,  108,  101,  116,  116,  101,  114]
+\end{euleroutput}
+\begin{eulercomment}
+Hasilnya berupa vektor bilangan Unicode. Fungsi kebalikannya adalah chartoutf().
+\end{eulercomment}
+\begin{eulerprompt}
+>v[1]=strtochar(u"&Uuml;")[1]; chartoutf(v)
+\end{eulerprompt}
+\begin{euleroutput}
+  Ü is a German letter
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi utf() dapat menerjemahkan string yang memuat entitas dalam suatu variabel
+menjadi string Unicode.
+\end{eulercomment}
+\begin{eulerprompt}
+>s="We have &alpha;=&beta;."; utf(s) // pdfLaTeX mungkin gagal menampilkan secara benar
+\end{eulerprompt}
+\begin{euleroutput}
+  We have α=β.
+\end{euleroutput}
+\begin{eulercomment}
+Entitas numerik juga dapat digunakan.
+\end{eulercomment}
+\begin{eulerprompt}
+>u"&#196;hnliches"
+\end{eulerprompt}
+\begin{euleroutput}
+  Ähnliches
+\end{euleroutput}
+\eulersubheading{Nilai Boolean}
+\begin{eulercomment}
+Nilai Boolean direpresentasikan dengan 1=benar (true) atau 0=salah (false) di Euler.
+String dapat dibandingkan, sama seperti bilangan.
+\end{eulercomment}
+\begin{eulerprompt}
+>2<1, "apel"<"banana"
+\end{eulerprompt}
+\begin{euleroutput}
+  0
+  1
+\end{euleroutput}
+\begin{eulercomment}
+"and" adalah operator "\&\&" dan "or" adalah operator "\textbar{}\textbar{}", seperti pada bahasa C. (Kata
+"and" dan "or" hanya dapat digunakan pada kondisi untuk "if".)
+\end{eulercomment}
+\begin{eulerprompt}
+>2<E && E<3
+\end{eulerprompt}
+\begin{euleroutput}
+  1
+\end{euleroutput}
+\begin{eulercomment}
+Operator Boolean mengikuti aturan bahasa matriks.
+\end{eulercomment}
+\begin{eulerprompt}
+>(1:10)>5, nonzeros(%)
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  0,  0,  0,  0,  1,  1,  1,  1,  1]
+  [6,  7,  8,  9,  10]
+\end{euleroutput}
+\begin{eulercomment}
+Anda dapat menggunakan fungsi nonzeros() untuk mengambil elemen-elemen tertentu dari
+suatu vektor. Pada contoh ini, kita menggunakan kondisi isprime(n).
+\end{eulercomment}
+\begin{eulerprompt}
+>N=2|3:2:99 // N berisi elemen 2 dan bilangan2 ganjil dari 3 s.d. 99
+\end{eulerprompt}
+\begin{euleroutput}
+  [2,  3,  5,  7,  9,  11,  13,  15,  17,  19,  21,  23,  25,  27,  29,
+  31,  33,  35,  37,  39,  41,  43,  45,  47,  49,  51,  53,  55,  57,
+  59,  61,  63,  65,  67,  69,  71,  73,  75,  77,  79,  81,  83,  85,
+  87,  89,  91,  93,  95,  97,  99]
+\end{euleroutput}
+\begin{eulerprompt}
+>N[nonzeros(isprime(N))] //pilih anggota2 N yang prima
+\end{eulerprompt}
+\begin{euleroutput}
+  [2,  3,  5,  7,  11,  13,  17,  19,  23,  29,  31,  37,  41,  43,  47,
+  53,  59,  61,  67,  71,  73,  79,  83,  89,  97]
+\end{euleroutput}
+\eulersubheading{Format Keluaran}
+\begin{eulercomment}
+Format keluaran default EMT mencetak 12 digit. Untuk memastikan bahwa kita melihat
+format default, kita mengatur ulang (reset) formatnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>defformat; pi
+\end{eulerprompt}
+\begin{euleroutput}
+  3.14159265359
+\end{euleroutput}
+\begin{eulercomment}
+Secara internal, EMT menggunakan standar IEEE untuk bilangan double dengan ketelitian
+sekitar 16 digit desimal. Untuk melihat seluruh digitnya, gunakan perintah
+"longestformat", atau gunakan operator "longest" untuk menampilkan hasil dalam format
+terpanjang.
+\end{eulercomment}
+\begin{eulerprompt}
+>longest pi
+\end{eulerprompt}
+\begin{euleroutput}
+        3.141592653589793 
+\end{euleroutput}
+\begin{eulercomment}
+Berikut adalah representasi heksadesimal internal dari suatu bilangan double.
+\end{eulercomment}
+\begin{eulerprompt}
+>printhex(pi)
+\end{eulerprompt}
+\begin{euleroutput}
+  3.243F6A8885A30*16^0
+\end{euleroutput}
+\begin{eulercomment}
+Format keluaran dapat diubah secara permanen dengan perintah format.
+\end{eulercomment}
+\begin{eulerprompt}
+>format(12,5); 1/3, pi, sin(1)
+\end{eulerprompt}
+\begin{euleroutput}
+      0.33333 
+      3.14159 
+      0.84147 
+\end{euleroutput}
+\begin{eulercomment}
+Defaultnya adalah format(12).
+\end{eulercomment}
+\begin{eulerprompt}
+>format(12); 1/3
+\end{eulerprompt}
+\begin{euleroutput}
+       0.333333333333 
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi seperti "shortestformat", "shortformat", "longformat" bekerja untuk vektor
+dengan cara berikut.
+\end{eulercomment}
+\begin{eulerprompt}
+>shortestformat; random(3,8)
+\end{eulerprompt}
+\begin{euleroutput}
+    0.66    0.2   0.89   0.28   0.53   0.31   0.44    0.3 
+    0.28   0.88   0.27    0.7   0.22   0.45   0.31   0.91 
+    0.19   0.46  0.095    0.6   0.43   0.73   0.47   0.32 
+\end{euleroutput}
+\begin{eulercomment}
+Format default untuk skalar adalah format(12). Namun hal ini dapat diubah.
+\end{eulercomment}
+\begin{eulerprompt}
+>setscalarformat(5); pi
+\end{eulerprompt}
+\begin{euleroutput}
+  3.1416
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi "longestformat" juga mengatur format skalar.
+\end{eulercomment}
+\begin{eulerprompt}
+>longestformat; pi
+\end{eulerprompt}
+\begin{euleroutput}
+  3.141592653589793
+\end{euleroutput}
+\begin{eulercomment}
+Sebagai acuan, berikut daftar format keluaran yang terpenting.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ shortestformat shortformat longformat, longestformat
+ format(length,digits) goodformat(length)
+ fracformat(length)
+ defformat
+\end{eulerttcomment}
+\begin{eulercomment}
+
+Ketelitian internal EMT adalah sekitar 16 tempat desimal, yaitu standar IEEE. Bilangan
+disimpan dalam format internal ini.
+
+Namun format keluaran EMT dapat diatur secara fleksibel.
+\end{eulercomment}
+\begin{eulerprompt}
+>longestformat; pi,
+\end{eulerprompt}
+\begin{euleroutput}
+  3.141592653589793
+\end{euleroutput}
+\begin{eulerprompt}
+>format(10,5); pi
+\end{eulerprompt}
+\begin{euleroutput}
+    3.14159 
+\end{euleroutput}
+\begin{eulercomment}
+Defaultnya adalah defformat().
+\end{eulercomment}
+\begin{eulerprompt}
+>defformat; // default
+\end{eulerprompt}
+\begin{eulercomment}
+Ada operator pendek yang hanya mencetak satu nilai. Operator "longest" akan mencetak
+semua digit valid dari suatu bilangan.
+\end{eulercomment}
+\begin{eulerprompt}
+>longest pi^2/2
+\end{eulerprompt}
+\begin{euleroutput}
+        4.934802200544679 
+\end{euleroutput}
+\begin{eulercomment}
+Ada juga operator pendek untuk mencetak hasil dalam format pecahan. Kita telah
+menggunakannya di atas.
+\end{eulercomment}
+\begin{eulerprompt}
+>fraction 1+1/2+1/3+1/4
+\end{eulerprompt}
+\begin{euleroutput}
+  25/12
+\end{euleroutput}
+\begin{eulercomment}
+Karena format internal menyimpan bilangan secara biner, nilai 0.1 tidak dapat
+direpresentasikan secara tepat. Galatnya bertambah sedikit demi sedikit, seperti yang
+terlihat pada perhitungan berikut.
+\end{eulercomment}
+\begin{eulerprompt}
+>longest 0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1-1
+\end{eulerprompt}
+\begin{euleroutput}
+   -1.110223024625157e-16 
+\end{euleroutput}
+\begin{eulercomment}
+Namun dengan "longformat" default, Anda tidak akan melihatnya. Demi kenyamanan,
+keluaran bilangan yang sangat kecil ditampilkan sebagai 0.
+\end{eulercomment}
+\begin{eulerprompt}
+>0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1-1
+\end{eulerprompt}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulerheading{Ekspresi}
+\begin{eulercomment}
+String atau nama dapat digunakan untuk menyimpan ekspresi matematika, yang dapat
+dievaluasi oleh EMT. Untuk itu, gunakan tanda kurung setelah ekspresi. Jika Anda ingin
+memakai string sebagai ekspresi, gunakan konvensi penamaan "fx" atau "fxy" dan
+seterusnya. Ekspresi diprioritaskan dibandingkan fungsi.
+
+Variabel global dapat digunakan dalam evaluasi.
+\end{eulercomment}
+\begin{eulerprompt}
+>r:=2; fx:="pi*r^2"; longest fx()
+\end{eulerprompt}
+\begin{euleroutput}
+        12.56637061435917 
+\end{euleroutput}
+\begin{eulercomment}
+Parameter ditetapkan ke x, y, dan z menurut urutan tersebut. Parameter tambahan dapat
+ditambahkan menggunakan parameter yang ditetapkan (assigned parameters).
+\end{eulercomment}
+\begin{eulerprompt}
+>fx:="a*sin(x)^2"; fx(5,a=-1)
+\end{eulerprompt}
+\begin{euleroutput}
+  -0.919535764538
+\end{euleroutput}
+\begin{eulercomment}
+Perhatikan bahwa ekspresi akan selalu menggunakan variabel global, meskipun ada
+variabel dalam fungsi dengan nama yang sama. (Jika tidak demikian, evaluasi ekspresi
+di dalam fungsi dapat memberikan hasil yang sangat membingungkan bagi pengguna yang
+memanggil fungsi tersebut.)
+\end{eulercomment}
+\begin{eulerprompt}
+>at:=4; function f(expr,x,at) := expr(x); ...
+>f("at*x^2",3,5) // menghitung 4*3^2, bukan 5*3^2
+\end{eulerprompt}
+\begin{euleroutput}
+  36
+\end{euleroutput}
+\begin{eulercomment}
+Jika Anda ingin menggunakan nilai "at" yang berbeda dari nilai globalnya, Anda perlu
+menambahkan "at=nilai".
+\end{eulercomment}
+\begin{eulerprompt}
+>at:=4; function f(expr,x,a) := expr(x,at=a); ...
+>f("at*x^2",3,5)
+\end{eulerprompt}
+\begin{euleroutput}
+  45
+\end{euleroutput}
+\begin{eulercomment}
+Sebagai catatan, kumpulan pemanggilan (call collections, dibahas di tempat lain) dapat
+memuat ekspresi. Jadi contoh di atas dapat dibuat sebagai berikut.
+\end{eulercomment}
+\begin{eulerprompt}
+>at:=4; function f(expr,x) := expr(x); ...
+>f(\{\{"at*x^2",at=5\}\},3)
+\end{eulerprompt}
+\begin{euleroutput}
+  45
+\end{euleroutput}
+\begin{eulercomment}
+Ekspresi dalam x sering digunakan seperti fungsi.
+Perhatikan bahwa mendefinisikan fungsi dengan nama yang sama dengan ekspresi simbolik
+global akan menghapus variabel tersebut untuk menghindari kerancuan antara ekspresi
+simbolik dan fungsi.
+\end{eulercomment}
+\begin{eulerprompt}
+>f &= 5*x;
+>function f(x) := 6*x;
+>f(2)
+\end{eulerprompt}
+\begin{euleroutput}
+  12
+\end{euleroutput}
+\begin{eulercomment}
+Menurut konvensi, ekspresi simbolik atau numerik sebaiknya dinamai fx, fxy, dan
+seterusnya. Skema penamaan ini tidak boleh dipakai untuk fungsi.
+\end{eulercomment}
+\begin{eulerprompt}
+>fx &= diff(x^x,x); $&fx
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+x^{x}\,\left(\log x+1\right)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Bentuk khusus ekspresi memungkinkan variabel apa pun sebagai parameter tanpa nama
+dalam evaluasi ekspresi, tidak hanya "x", "y", dan sebagainya. Untuk itu, awali
+ekspresi dengan "@(variabel) ...".
+\end{eulercomment}
+\begin{eulerprompt}
+>"@(a,b) a^2+b^2", %(4,5)
+\end{eulerprompt}
+\begin{euleroutput}
+  @(a,b) a^2+b^2
+  41
+\end{euleroutput}
+\begin{eulercomment}
+Hal ini memungkinkan manipulasi ekspresi dalam variabel lain untuk fungsi-fungsi EMT
+yang membutuhkan ekspresi dalam "x".
+
+Cara paling elementer untuk mendefinisikan fungsi sederhana adalah menyimpan rumusnya
+dalam ekspresi simbolik atau numerik. Jika variabel utamanya adalah x, ekspresi
+tersebut dapat dievaluasi seperti fungsi.
+
+Seperti yang Anda lihat pada contoh berikut, variabel global terlihat selama evaluasi.
+\end{eulercomment}
+\begin{eulerprompt}
+>fx &= x^3-a*x;  ...
+>a=1.2; fx(0.5)
+\end{eulerprompt}
+\begin{euleroutput}
+  -0.475
+\end{euleroutput}
+\begin{eulercomment}
+Semua variabel lain dalam ekspresi dapat ditentukan pada saat evaluasi menggunakan
+parameter yang ditetapkan.
+\end{eulercomment}
+\begin{eulerprompt}
+>fx(0.5,a=1.1)
+\end{eulerprompt}
+\begin{euleroutput}
+  -0.425
+\end{euleroutput}
+\begin{eulercomment}
+Ekspresi tidak harus simbolik. Hal ini diperlukan jika ekspresi memuat fungsi yang
+hanya dikenal oleh kernel numerik, bukan oleh Maxima.
+
+\begin{eulercomment}
+\eulerheading{Matematika Simbolik}
+\begin{eulercomment}
+EMT melakukan matematika simbolik dengan bantuan Maxima. Untuk keterangan lebih rinci,
+mulailah dengan tutorial berikut, atau telusuri referensi Maxima. Pengguna Maxima yang
+ahli perlu memperhatikan bahwa ada perbedaan sintaks antara sintaks asli Maxima dan
+sintaks default ekspresi simbolik di EMT.
+
+Matematika simbolik terintegrasi secara mulus ke dalam Euler dengan \&. Ekspresi apa
+pun yang diawali dengan \& adalah ekspresi simbolik. Ekspresi tersebut dievaluasi dan
+dicetak oleh Maxima.
+
+Pertama-tama, Maxima memiliki aritmetika "tak hingga" yang dapat menangani bilangan
+yang sangat besar.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&44!
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+2658271574788448768043625811014615890319638528000000000
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dengan cara ini, Anda dapat menghitung hasil yang besar secara eksak. Mari kita hitung
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+C(44,10) = \frac{44!}{34! \cdot 10!}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$& 44!/(34!*10!) // nilai C(44,10)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+2481256778
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Tentu saja, Maxima memiliki fungsi yang lebih efisien untuk ini (begitu pula bagian
+numerik EMT).
+\end{eulercomment}
+\begin{eulerprompt}
+>$binomial(44,10) //menghitung C(44,10) menggunakan fungsi binomial()
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+2481256778
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Untuk mempelajari fungsi tertentu lebih lanjut, klik ganda pada fungsi tersebut.
+Misalnya, coba klik ganda pada "\&binomial" di baris perintah sebelumnya. Perintah ini
+membuka dokumentasi Maxima yang disediakan oleh penulis program tersebut.
+
+Anda akan mengetahui bahwa perintah berikut juga dapat digunakan.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+C(x,3)=\frac{x!}{(x-3)!3!}=\frac{(x-2)(x-1)x}{6}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$binomial(x,3) // C(x,3)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{\left(x-2\right)\,\left(x-1\right)\,x}{6}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jika Anda ingin mengganti x dengan nilai tertentu, gunakan "with".
+\end{eulercomment}
+\begin{eulerprompt}
+>$&binomial(x,3) with x=10 // substitusi x=10 ke C(x,3)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+120
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dengan cara itu Anda dapat menggunakan solusi suatu persamaan pada persamaan lain.
+
+Ekspresi simbolik dicetak oleh Maxima dalam bentuk 2D. Alasannya adalah adanya penanda
+simbolik khusus pada string.
+
+Seperti yang telah Anda lihat pada contoh-contoh sebelumnya dan berikutnya, jika LaTeX
+terpasang, Anda dapat mencetak ekspresi simbolik dengan LaTeX. Jika tidak, perintah
+berikut akan menampilkan pesan galat.
+
+Untuk mencetak ekspresi simbolik dengan LaTeX, gunakan \textdollar{} di depan \& (atau \& boleh
+dihilangkan) sebelum perintah. Jangan jalankan perintah Maxima dengan \textdollar{} jika LaTeX
+tidak terpasang.
+\end{eulercomment}
+\begin{eulerprompt}
+>$(3+x)/(x^2+1)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{x+3}{x^2+1}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Ekspresi simbolik di-parse oleh Euler. Jika Anda memerlukan sintaks yang kompleks
+dalam satu ekspresi, Anda dapat mengapit ekspresi tersebut dengan "...". Menggunakan
+lebih dari sekadar ekspresi sederhana dimungkinkan, tetapi sangat tidak dianjurkan.
+\end{eulercomment}
+\begin{eulerprompt}
+>&"v := 5; v^2"
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    25
+  
+\end{euleroutput}
+\begin{eulercomment}
+Sebagai pelengkap, ekspresi simbolik dapat digunakan dalam program, tetapi harus
+diapit tanda kutip. Selain itu, akan jauh lebih efektif memanggil Maxima pada saat
+kompilasi jika memungkinkan.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&expand((1+x)^4), $&factor(diff(%,x)) // diff: turunan, factor: faktor
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+x^4+4\,x^3+6\,x^2+4\,x+1
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+4\,\left(x+1\right)^3
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Sekali lagi, \% merujuk pada hasil sebelumnya.
+
+Agar lebih mudah, kita simpan solusinya ke variabel simbolik. Variabel simbolik
+didefinisikan dengan "\&=".
+\end{eulercomment}
+\begin{eulerprompt}
+>fx &= (x+1)/(x^4+1); $&fx
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{x+1}{x^4+1}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Ekspresi simbolik dapat digunakan dalam ekspresi simbolik lainnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&factor(diff(fx,x))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{-3\,x^4-4\,x^3+1}{\left(x^4+1\right)^2}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Masukan langsung perintah Maxima juga tersedia. Awali baris perintah dengan "::".
+Sintaks Maxima disesuaikan dengan sintaks EMT (disebut "mode kompatibilitas").
+\end{eulercomment}
+\begin{eulerprompt}
+>&factor(20!)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                           2432902008176640000
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>::: factor(10!)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 8  4  2
+                                2  3  5  7
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(20!)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                          18  8  4  2
+                         2   3  5  7  11 13 17 19
+  
+\end{euleroutput}
+\begin{eulercomment}
+Jika Anda ahli Maxima, Anda mungkin ingin menggunakan sintaks asli Maxima. Anda dapat
+melakukannya dengan ":::".
+\end{eulercomment}
+\begin{eulerprompt}
+>::: av:g$ av^2;
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                     2
+                                    g
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>fx &= x^3*exp(x), $fx
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   3  x
+                                  x  E
+  
+\end{euleroutput}
+\begin{eulerformula}
+\[
+x^3\,e^{x}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Variabel seperti itu dapat digunakan dalam ekspresi simbolik lainnya. Perhatikan bahwa
+pada perintah berikut ruas kanan \&= dievaluasi sebelum penetapan ke Fx.
+\end{eulercomment}
+\begin{eulerprompt}
+>&(fx with x=5), $%, &float(%)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                       5
+                                  125 E
+  
+\end{euleroutput}
+\begin{eulerformula}
+\[
+125\,e^5
+\]
+\end{eulerformula}
+\begin{euleroutput}
+  
+                            18551.64488782208
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>fx(5)
+\end{eulerprompt}
+\begin{euleroutput}
+  18551.6448878
+\end{euleroutput}
+\begin{eulercomment}
+Untuk mengevaluasi ekspresi dengan nilai variabel tertentu, Anda dapat menggunakan
+operator "with".
+
+Baris perintah berikut juga menunjukkan bahwa Maxima dapat mengevaluasi ekspresi
+secara numerik dengan float().
+\end{eulercomment}
+\begin{eulerprompt}
+>&(fx with x=10)-(fx with x=5), &float(%)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  10        5
+                            1000 E   - 125 E
+  
+  
+                           2.20079141499189e+7
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$factor(diff(fx,x,2))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+x\,\left(x^2+6\,x+6\right)\,e^{x}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Untuk mendapatkan kode LaTeX suatu ekspresi, Anda dapat menggunakan perintah tex.
+\end{eulercomment}
+\begin{eulerprompt}
+>tex(fx)
+\end{eulerprompt}
+\begin{euleroutput}
+  x^3\(\backslash\),e^\{x\}
+\end{euleroutput}
+\begin{eulercomment}
+Ekspresi simbolik dapat dievaluasi seperti ekspresi numerik.
+\end{eulercomment}
+\begin{eulerprompt}
+>fx(0.5)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.206090158838
+\end{euleroutput}
+\begin{eulercomment}
+Pada ekspresi simbolik, cara ini tidak berfungsi karena Maxima tidak mendukungnya.
+Sebagai gantinya, gunakan sintaks "with" (bentuk yang lebih bagus dari perintah
+at(...) pada Maxima).
+\end{eulercomment}
+\begin{eulerprompt}
+>$&fx with x=1/2
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{\sqrt{e}}{8}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Penetapan nilai juga dapat berupa simbolik.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&fx with x=1+t
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(t+1\right)^3\,e^{t+1}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Perintah solve menyelesaikan ekspresi simbolik untuk suatu variabel di Maxima.
+Hasilnya berupa vektor solusi.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&solve(x^2+x=4,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=\frac{-\sqrt{17}-1}{2} , x=\frac{\sqrt{17}-1}{2} \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Bandingkan dengan perintah "solve" numerik di Euler, yang memerlukan nilai awal dan,
+secara opsional, nilai target.
+\end{eulercomment}
+\begin{eulerprompt}
+>solve("x^2+x",1,y=4)
+\end{eulerprompt}
+\begin{euleroutput}
+  1.56155281281
+\end{euleroutput}
+\begin{eulercomment}
+Nilai numerik dari solusi simbolik dapat dihitung dengan mengevaluasi hasil
+simboliknya. Euler akan mengabaikan penetapan x= dan sebagainya. Jika Anda tidak
+memerlukan hasil numerik untuk perhitungan selanjutnya, Anda juga dapat membiarkan
+Maxima menghitung nilai numeriknya.
+\end{eulercomment}
+\begin{eulerprompt}
+>sol &= solve(x^2+2*x=4,x); $&sol, sol(), $&float(sol)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-\sqrt{5}-1 , x=\sqrt{5}-1 \right] 
+\]
+\end{eulerformula}
+\begin{euleroutput}
+  [-3.23607,  1.23607]
+\end{euleroutput}
+\begin{eulerformula}
+\[
+\left[ x=-3.23606797749979 , x=1.23606797749979 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Untuk mendapatkan solusi simbolik tertentu, Anda dapat menggunakan "with" dan sebuah
+indeks.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&solve(x^2+x=1,x), x2 &= x with %[2]; $&x2
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=\frac{-\sqrt{5}-1}{2} , x=\frac{\sqrt{5}-1}{2} \right] 
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+\frac{\sqrt{5}-1}{2}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Untuk menyelesaikan sistem persamaan, gunakan vektor persamaan. Hasilnya berupa vektor
+solusi.
+\end{eulercomment}
+\begin{eulerprompt}
+>sol &= solve([x+y=3,x^2+y^2=5],[x,y]); $&sol, $&x*y with sol[1]
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left[ x=2 , y=1 \right]  , \left[ x=1 , y=2 \right] 
+  \right] 
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Ekspresi simbolik dapat memiliki penanda (flags), yang menunjukkan perlakuan khusus di
+Maxima. Sebagian penanda dapat digunakan juga sebagai perintah, sebagian lainnya
+tidak. Penanda ditambahkan dengan "\textbar{}" (bentuk yang lebih bagus dari "ev(...,flags)").
+\end{eulercomment}
+\begin{eulerprompt}
+>$& diff((x^3-1)/(x+1),x) //turunan bentuk pecahan
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{3\,x^2}{x+1}-\frac{x^3-1}{\left(x+1\right)^2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$& diff((x^3-1)/(x+1),x) | ratsimp //menyederhanakan pecahan
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{2\,x^3+3\,x^2+1}{x^2+2\,x+1}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&factor(%)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{2\,x^3+3\,x^2+1}{\left(x+1\right)^2}
+\]
+\end{eulerformula}
+\eulerheading{Fungsi}
+\begin{eulercomment}
+Di EMT, fungsi adalah program yang didefinisikan dengan perintah "function". Fungsi
+dapat berupa fungsi satu baris atau fungsi banyak baris.
+Fungsi satu baris dapat bersifat numerik atau simbolik. Fungsi satu baris numerik
+didefinisikan dengan ":=".
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) := x*sqrt(x^2+1)
+\end{eulerprompt}
+\begin{eulercomment}
+Sebagai gambaran umum, kami tunjukkan semua kemungkinan definisi untuk fungsi satu
+baris. Fungsi dapat dievaluasi seperti fungsi bawaan Euler.
+\end{eulercomment}
+\begin{eulerprompt}
+>f(2)
+\end{eulerprompt}
+\begin{euleroutput}
+  4.472135955
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi ini juga berlaku untuk vektor, mengikuti bahasa matriks Euler, karena ekspresi
+yang digunakan dalam fungsi tersebut sudah divektorkan.
+\end{eulercomment}
+\begin{eulerprompt}
+>f(0:0.1:1)
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  0.100499,  0.203961,  0.313209,  0.430813,  0.559017,  0.699714,
+  0.854459,  1.0245,  1.21083,  1.41421]
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi dapat digambar grafiknya. Sebagai ganti ekspresi, kita hanya perlu memberikan
+nama fungsinya.
+
+Berbeda dengan ekspresi simbolik atau numerik, nama fungsi harus diberikan dalam
+bentuk string.
+\end{eulercomment}
+\begin{eulerprompt}
+>solve("f",1,y=1)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.786151377757
+\end{euleroutput}
+\begin{eulercomment}
+Secara default, jika Anda perlu menimpa (overwrite) fungsi bawaan, Anda harus
+menambahkan kata kunci "overwrite". Menimpa fungsi bawaan berbahaya dan dapat
+menimbulkan masalah pada fungsi lain yang bergantung padanya.
+
+Anda tetap dapat memanggil fungsi bawaan tersebut sebagai "\_...", jika fungsi itu ada
+di inti Euler.
+\end{eulercomment}
+\begin{eulerprompt}
+>function overwrite sin (x) := _sin(x°) // mendefinisikan ulang sinus dalam derajat
+>sin(45)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.707106781187
+\end{euleroutput}
+\begin{eulercomment}
+Sebaiknya kita hapus pendefinisian ulang fungsi sin ini.
+\end{eulercomment}
+\begin{eulerprompt}
+>forget sin; sin(pi/4)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.707106781187
+\end{euleroutput}
+\eulersubheading{Parameter Default}
+\begin{eulercomment}
+Fungsi numerik dapat memiliki parameter default.
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x,a=1) := a*x^2
+\end{eulerprompt}
+\begin{eulercomment}
+Jika parameter ini dihilangkan, nilai default akan digunakan.
+\end{eulercomment}
+\begin{eulerprompt}
+>f(4)
+\end{eulerprompt}
+\begin{euleroutput}
+  16
+\end{euleroutput}
+\begin{eulercomment}
+Jika parameter ini diberi nilai, nilai default akan tertimpa.
+\end{eulercomment}
+\begin{eulerprompt}
+>f(4,5)
+\end{eulerprompt}
+\begin{euleroutput}
+  80
+\end{euleroutput}
+\begin{eulercomment}
+Parameter yang ditetapkan (assigned parameter) juga menimpanya. Cara ini digunakan
+oleh banyak fungsi Euler seperti plot2d dan plot3d.
+\end{eulercomment}
+\begin{eulerprompt}
+>f(4,a=1)
+\end{eulerprompt}
+\begin{euleroutput}
+  16
+\end{euleroutput}
+\begin{eulercomment}
+Jika suatu variabel bukan parameter, variabel tersebut harus global. Fungsi satu baris
+dapat melihat variabel global.
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) := a*x^2
+>a=6; f(2)
+\end{eulerprompt}
+\begin{euleroutput}
+  24
+\end{euleroutput}
+\begin{eulercomment}
+Namun parameter yang ditetapkan menimpa nilai global.
+
+Jika argumen tidak ada dalam daftar parameter yang sudah ditentukan sebelumnya,
+argumen tersebut harus dideklarasikan dengan ":="!
+\end{eulercomment}
+\begin{eulerprompt}
+>f(2,a:=5)
+\end{eulerprompt}
+\begin{euleroutput}
+  20
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi simbolik didefinisikan dengan "\&=". Fungsi ini didefinisikan di Euler dan
+Maxima, dan bekerja di kedua dunia. Ekspresi pendefinisinya diproses melalui Maxima
+sebelum didefinisikan.
+\end{eulercomment}
+\begin{eulerprompt}
+>function g(x) &= x^3-x*exp(-x); $&g(x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+x^3-x\,e^ {- x }
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Fungsi simbolik dapat digunakan dalam ekspresi simbolik.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&diff(g(x),x), $&% with x=4/3
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+x\,e^ {- x }-e^ {- x }+3\,x^2
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+\frac{e^ {- \frac{4}{3} }}{3}+\frac{16}{3}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Fungsi simbolik juga dapat digunakan dalam ekspresi numerik. Tentu saja, hal ini hanya
+berfungsi jika EMT dapat menafsirkan seluruh isi fungsi tersebut.
+\end{eulercomment}
+\begin{eulerprompt}
+>g(5+g(1))
+\end{eulerprompt}
+\begin{euleroutput}
+  178.635099908
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi simbolik dapat digunakan untuk mendefinisikan fungsi atau ekspresi simbolik
+lainnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>function G(x) &= factor(integrate(g(x),x)); $&G(c) // integrate: mengintegralkan
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{e^ {- c }\,\left(c^4\,e^{c}+4\,c+4\right)}{4}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>solve(&g(x),0.5)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.703467422498
+\end{euleroutput}
+\begin{eulercomment}
+Perintah berikut juga berfungsi, karena Euler menggunakan ekspresi simbolik dalam
+fungsi g jika tidak menemukan variabel simbolik g, dan jika ada fungsi simbolik g.
+\end{eulercomment}
+\begin{eulerprompt}
+>solve(&g,0.5)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.703467422498
+\end{euleroutput}
+\begin{eulerprompt}
+>function P(x,n) &= (2*x-1)^n; $&P(x,n)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(2\,x-1\right)^{n}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function Q(x,n) &= (x+2)^n; $&Q(x,n)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(x+2\right)^{n}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&P(x,4), $&expand(%)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(2\,x-1\right)^4
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+16\,x^4-32\,x^3+24\,x^2-8\,x+1
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>P(3,4)
+\end{eulerprompt}
+\begin{euleroutput}
+  625
+\end{euleroutput}
+\begin{eulerprompt}
+>$&P(x,4)+ Q(x,3), $&expand(%)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(2\,x-1\right)^4+\left(x+2\right)^3
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+16\,x^4-31\,x^3+30\,x^2+4\,x+9
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&P(x,4)-Q(x,3), $&expand(%), $&factor(%)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(2\,x-1\right)^4-\left(x+2\right)^3
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+16\,x^4-33\,x^3+18\,x^2-20\,x-7
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+16\,x^4-33\,x^3+18\,x^2-20\,x-7
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&P(x,4)*Q(x,3), $&expand(%), $&factor(%)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(x+2\right)^3\,\left(2\,x-1\right)^4
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+16\,x^7+64\,x^6+24\,x^5-120\,x^4-15\,x^3+102\,x^2-52\,x+8
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+\left(x+2\right)^3\,\left(2\,x-1\right)^4
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&P(x,4)/Q(x,1), $&expand(%), $&factor(%)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{\left(2\,x-1\right)^4}{x+2}
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+\frac{16\,x^4}{x+2}-\frac{32\,x^3}{x+2}+\frac{24\,x^2}{x+2}-\frac{8
+ \,x}{x+2}+\frac{1}{x+2}
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+\frac{\left(2\,x-1\right)^4}{x+2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function f(x) &= x^3-x; $&f(x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+x^3-x
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dengan \&= fungsi bersifat simbolik, dan dapat digunakan dalam ekspresi simbolik lainnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&integrate(f(x),x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{x^4}{4}-\frac{x^2}{2}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dengan := fungsi bersifat numerik. Contoh yang baik adalah integral tentu seperti
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f(x) = \int_1^x t^t \, dt,
+\]
+\end{eulerformula}
+\begin{eulercomment}
+yang tidak dapat dievaluasi secara simbolik.
+
+Jika kita mendefinisikan ulang fungsi tersebut dengan kata kunci "map", fungsi itu
+dapat digunakan untuk vektor x. Secara internal, fungsi dipanggil sekali untuk setiap
+nilai x, dan hasilnya disimpan dalam sebuah vektor.
+\end{eulercomment}
+\begin{eulerprompt}
+>function map f(x) := integrate("x^x",1,x)
+>f(0:0.5:2)
+\end{eulerprompt}
+\begin{euleroutput}
+  [-0.783431,  -0.410816,  0,  0.676863,  2.05045]
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi dapat memiliki nilai default untuk parameternya.
+\end{eulercomment}
+\begin{eulerprompt}
+>function mylog (x,base=10) := ln(x)/ln(base);
+\end{eulerprompt}
+\begin{eulercomment}
+Sekarang fungsi dapat dipanggil dengan atau tanpa parameter "base".
+\end{eulercomment}
+\begin{eulerprompt}
+>mylog(100), mylog(2^6.7,2)
+\end{eulerprompt}
+\begin{euleroutput}
+  2
+  6.7
+\end{euleroutput}
+\begin{eulercomment}
+Selain itu, parameter yang ditetapkan juga dapat digunakan.
+\end{eulercomment}
+\begin{eulerprompt}
+>mylog(E^2,base=E)
+\end{eulerprompt}
+\begin{euleroutput}
+  2
+\end{euleroutput}
+\begin{eulercomment}
+Sering kali kita ingin menggunakan fungsi untuk vektor di satu tempat, dan untuk
+elemen individual di tempat lain. Hal ini dimungkinkan dengan parameter vektor.
+\end{eulercomment}
+\begin{eulerprompt}
+>function f([a,b]) &= a^2+b^2-a*b+b; $&f(a,b), $&f(x,y)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+b^2-a\,b+b+a^2
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+y^2-x\,y+y+x^2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Fungsi simbolik seperti itu dapat digunakan untuk variabel simbolik.
+
+Namun fungsi tersebut juga dapat digunakan untuk vektor numerik.
+\end{eulercomment}
+\begin{eulerprompt}
+>v=[3,4]; f(v)
+\end{eulerprompt}
+\begin{euleroutput}
+  17
+\end{euleroutput}
+\begin{eulercomment}
+Ada pula fungsi yang murni simbolik, yang tidak dapat digunakan secara numerik.
+\end{eulercomment}
+\begin{eulerprompt}
+>function lapl(expr,x,y) &&= diff(expr,x,2)+diff(expr,y,2)//turunan parsial kedua
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                   diff(expr, y, 2) + diff(expr, x, 2)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$&realpart((x+I*y)^4), $&lapl(%,x,y)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+y^4-6\,x^2\,y^2+x^4
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+0
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Namun tentu saja fungsi tersebut dapat digunakan dalam ekspresi simbolik atau dalam
+definisi fungsi simbolik.
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x,y) &= factor(lapl((x+y^2)^5,x,y)); $&f(x,y)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+10\,\left(y^2+x\right)^3\,\left(9\,y^2+x+2\right)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Ringkasnya
+
+- \&= mendefinisikan fungsi simbolik,
+- := mendefinisikan fungsi numerik,
+- \&\&= mendefinisikan fungsi yang murni simbolik.
+
+\begin{eulercomment}
+\eulerheading{Menyelesaikan Ekspresi}
+\begin{eulercomment}
+Ekspresi dapat diselesaikan secara numerik maupun simbolik.
+
+Untuk menyelesaikan ekspresi sederhana satu variabel, kita dapat menggunakan fungsi
+solve(). Fungsi ini memerlukan nilai awal untuk memulai pencarian. Secara internal,
+solve() menggunakan metode secant (garis potong).
+\end{eulercomment}
+\begin{eulerprompt}
+>solve("x^2-2",1)
+\end{eulerprompt}
+\begin{euleroutput}
+  1.41421356237
+\end{euleroutput}
+\begin{eulercomment}
+Cara ini juga berlaku untuk ekspresi simbolik. Perhatikan fungsi berikut.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&solve(x^2=2,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-\sqrt{2} , x=\sqrt{2} \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&solve(x^2-2,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-\sqrt{2} , x=\sqrt{2} \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&solve(a*x^2+b*x+c=0,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=\frac{-\sqrt{b^2-4\,a\,c}-b}{2\,a} , x=\frac{\sqrt{b^2-4\,
+ a\,c}-b}{2\,a} \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&solve([a*x+b*y=c,d*x+e*y=f],[x,y])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left[ x=-\frac{c\,e}{b\,\left(d-5\right)-a\,e} , y=\frac{c
+ \,\left(d-5\right)}{b\,\left(d-5\right)-a\,e} \right]  \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>px &= 4*x^8+x^7-x^4-x; $&px
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+4\,x^8+x^7-x^4-x
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Sekarang kita mencari titik di mana polinomial bernilai 2. Pada solve(), nilai target
+default y=0 dapat diubah dengan variabel yang ditetapkan.
+Kita gunakan y=2 dan memeriksanya dengan mengevaluasi polinomial pada hasil sebelumnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>solve(px,1,y=2), px(%)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.966715594851
+  2
+\end{euleroutput}
+\begin{eulercomment}
+Menyelesaikan ekspresi simbolik dalam bentuk simbolik menghasilkan daftar solusi. Kita
+menggunakan solver simbolik solve() yang disediakan oleh Maxima.
+\end{eulercomment}
+\begin{eulerprompt}
+>sol &= solve(x^2-x-1,x); $&sol
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=\frac{1-\sqrt{5}}{2} , x=\frac{\sqrt{5}+1}{2} \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Cara termudah untuk mendapatkan nilai numeriknya adalah dengan mengevaluasi solusi
+tersebut secara numerik seperti ekspresi biasa.
+\end{eulercomment}
+\begin{eulerprompt}
+>longest sol()
+\end{eulerprompt}
+\begin{euleroutput}
+      -0.6180339887498949       1.618033988749895 
+\end{euleroutput}
+\begin{eulercomment}
+Untuk menggunakan solusi secara simbolik dalam ekspresi lain, cara termudah adalah
+dengan "with".
+\end{eulercomment}
+\begin{eulerprompt}
+>$&x^2 with sol[1], $&expand(x^2-x-1 with sol[2])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{\left(\sqrt{5}-1\right)^2}{4}
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+0
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Menyelesaikan sistem persamaan secara simbolik dapat dilakukan dengan vektor persamaan
+dan solver simbolik solve(). Jawabannya berupa daftar dari daftar persamaan.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&solve([x+y=2,x^3+2*y+x=4],[x,y])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left[ x=-1 , y=3 \right]  , \left[ x=1 , y=1 \right]  , 
+ \left[ x=0 , y=2 \right]  \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Fungsi f() dapat melihat variabel global. Namun sering kali kita ingin menggunakan
+parameter lokal.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+a^x-x^a = 0.1
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dengan a=3.
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x,a) := x^a-a^x;
+\end{eulerprompt}
+\begin{eulercomment}
+Salah satu cara untuk meneruskan parameter tambahan ke f() adalah menggunakan daftar
+(list) yang berisi nama fungsi dan parameternya (cara lainnya adalah parameter titik
+koma).
+\end{eulercomment}
+\begin{eulerprompt}
+>solve(\{\{"f",3\}\},2,y=0.1)
+\end{eulerprompt}
+\begin{euleroutput}
+  2.54116291558
+\end{euleroutput}
+\begin{eulercomment}
+Cara ini juga berlaku untuk ekspresi. Namun dalam hal itu, elemen daftar bernama harus
+digunakan. (Keterangan lebih lanjut tentang daftar ada pada tutorial tentang sintaks
+EMT).
+\end{eulercomment}
+\begin{eulerprompt}
+>solve(\{\{"x^a-a^x",a=3\}\},2,y=0.1)
+\end{eulerprompt}
+\begin{euleroutput}
+  2.54116291558
+\end{euleroutput}
+\eulerheading{Menyelesaikan Pertidaksamaan}
+\begin{eulercomment}
+Untuk menyelesaikan pertidaksamaan, EMT tidak akan dapat melakukannya,
+melainkan dengan bantuan Maxima, artinya secara eksak (simbolik).
+Perintah Maxima yang digunakan adalah fourier\_elim(), yang harus
+dipanggil dengan perintah "load(fourier\_elim)" terlebih dahulu.
+\end{eulercomment}
+\begin{eulerprompt}
+>&load(fourier_elim)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+          C:/Program Files/Euler x64/maxima/share/maxima/5.35.1/share/f\(\backslash\)
+  ourier_elim/fourier_elim.lisp
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$&fourier_elim([x^2 - 1>0],[x]) // x^2-1 > 0
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ 1<x \right] \lor \left[ x<-1 \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&fourier_elim([x^2 - 1<0],[x]) // x^2-1 < 0
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ -1<x , x<1 \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&fourier_elim([x^2 - 1 # 0],[x]) // x^-1 <> 0
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ -1<x , x<1 \right] \lor \left[ 1<x \right] \lor \left[ x<-1
+  \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&fourier_elim([x # 6],[x])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x<6 \right] \lor \left[ 6<x \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&fourier_elim([x < 1, x > 1],[x]) // tidak memiliki penyelesaian
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it emptyset}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&fourier_elim([minf < x, x < inf],[x]) // solusinya R
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it universalset}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&fourier_elim([x^3 - 1 > 0],[x])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ 1<x , x^2+x+1>0 \right] \lor \left[ x<1 , -x^2-x-1>0
+  \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&fourier_elim([cos(x) < 1/2],[x]) // ??? gagal
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ 1-2\,\cos x>0 \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&fourier_elim([y-x < 5, x - y < 7, 10 < y],[x,y]) // sistem pertidaksamaan
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ y-5<x , x<y+7 , 10<y \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&fourier_elim([y-x < 5, x - y < 7, 10 < y],[y,x])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ {\it max}\left(10 , x-7\right)<y , y<x+5 , 5<x \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&fourier_elim((x + y < 5) and (x - y >8),[x,y])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ y+8<x , x<5-y , y<-\frac{3}{2} \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&fourier_elim(((x + y < 5) and x < 1) or  (x - y >8),[x,y])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ y+8<x \right] \lor \left[ x<{\it min}\left(1 , 5-y\right)
+  \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>&fourier_elim([max(x,y) > 6, x # 8, abs(y-1) > 12],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+          [6 < x, x < 8, y < - 11] or [8 < x, y < - 11]
+   or [x < 8, 13 < y] or [x = y, 13 < y] or [8 < x, x < y, 13 < y]
+   or [y < x, 13 < y]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$&fourier_elim([(x+6)/(x-9) <= 6],[x])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=12 \right] \lor \left[ 12<x \right] \lor \left[ x<9
+  \right] 
+\]
+\end{eulerformula}
+\eulerheading{Bahasa Matriks}
+\begin{eulercomment}
+Dokumentasi inti EMT memuat pembahasan rinci tentang bahasa matriks Euler.
+
+Vektor dan matriks dimasukkan dengan kurung siku, elemen dipisahkan dengan koma, dan
+baris dipisahkan dengan titik koma.
+\end{eulercomment}
+\begin{eulerprompt}
+>A=[1,2;3,4]
+\end{eulerprompt}
+\begin{euleroutput}
+              1             2 
+              3             4 
+\end{euleroutput}
+\begin{eulercomment}
+Perkalian matriks dinyatakan dengan tanda titik.
+\end{eulercomment}
+\begin{eulerprompt}
+>b=[3;4]
+\end{eulerprompt}
+\begin{euleroutput}
+              3 
+              4 
+\end{euleroutput}
+\begin{eulerprompt}
+>b' // transpose b
+\end{eulerprompt}
+\begin{euleroutput}
+  [3,  4]
+\end{euleroutput}
+\begin{eulerprompt}
+>inv(A) //inverse A
+\end{eulerprompt}
+\begin{euleroutput}
+             -2             1 
+            1.5          -0.5 
+\end{euleroutput}
+\begin{eulerprompt}
+>A.b //perkalian matriks
+\end{eulerprompt}
+\begin{euleroutput}
+             11 
+             25 
+\end{euleroutput}
+\begin{eulerprompt}
+>A.inv(A)
+\end{eulerprompt}
+\begin{euleroutput}
+              1             0 
+              0             1 
+\end{euleroutput}
+\begin{eulercomment}
+Inti dari bahasa matriks adalah bahwa semua fungsi dan operator bekerja elemen demi
+elemen.
+\end{eulercomment}
+\begin{eulerprompt}
+>A.A
+\end{eulerprompt}
+\begin{euleroutput}
+              7            10 
+             15            22 
+\end{euleroutput}
+\begin{eulerprompt}
+>A^2 //perpangkatan elemen2 A
+\end{eulerprompt}
+\begin{euleroutput}
+              1             4 
+              9            16 
+\end{euleroutput}
+\begin{eulerprompt}
+>A.A.A
+\end{eulerprompt}
+\begin{euleroutput}
+             37            54 
+             81           118 
+\end{euleroutput}
+\begin{eulerprompt}
+>power(A,3) //perpangkatan matriks
+\end{eulerprompt}
+\begin{euleroutput}
+             37            54 
+             81           118 
+\end{euleroutput}
+\begin{eulerprompt}
+>A/A //pembagian elemen-elemen matriks yang seletak
+\end{eulerprompt}
+\begin{euleroutput}
+              1             1 
+              1             1 
+\end{euleroutput}
+\begin{eulerprompt}
+>A/b //pembagian elemen2 A oleh elemen2 b kolom demi kolom (karena b vektor kolom)
+\end{eulerprompt}
+\begin{euleroutput}
+       0.333333      0.666667 
+           0.75             1 
+\end{euleroutput}
+\begin{eulerprompt}
+>A\(\backslash\)b // hasilkali invers A dan b, A^(-1)b 
+\end{eulerprompt}
+\begin{euleroutput}
+             -2 
+            2.5 
+\end{euleroutput}
+\begin{eulerprompt}
+>inv(A).b
+\end{eulerprompt}
+\begin{euleroutput}
+             -2 
+            2.5 
+\end{euleroutput}
+\begin{eulerprompt}
+>A\(\backslash\)A   //A^(-1)A
+\end{eulerprompt}
+\begin{euleroutput}
+              1             0 
+              0             1 
+\end{euleroutput}
+\begin{eulerprompt}
+>inv(A).A
+\end{eulerprompt}
+\begin{euleroutput}
+              1             0 
+              0             1 
+\end{euleroutput}
+\begin{eulerprompt}
+>A*A //perkalin elemen-elemen matriks seletak
+\end{eulerprompt}
+\begin{euleroutput}
+              1             4 
+              9            16 
+\end{euleroutput}
+\begin{eulercomment}
+Ini bukan perkalian matriks, melainkan perkalian elemen demi elemen. Hal yang sama
+berlaku untuk vektor.
+\end{eulercomment}
+\begin{eulerprompt}
+>b^2 // perpangkatan elemen-elemen matriks/vektor
+\end{eulerprompt}
+\begin{euleroutput}
+              9 
+             16 
+\end{euleroutput}
+\begin{eulercomment}
+Jika salah satu operan adalah vektor atau skalar, operan tersebut diperluas dengan
+cara yang wajar.
+\end{eulercomment}
+\begin{eulerprompt}
+>2*A
+\end{eulerprompt}
+\begin{euleroutput}
+              2             4 
+              6             8 
+\end{euleroutput}
+\begin{eulercomment}
+Misalnya, jika operannya adalah vektor kolom, elemen-elemennya diterapkan pada semua
+baris A.
+\end{eulercomment}
+\begin{eulerprompt}
+>[1,2]*A
+\end{eulerprompt}
+\begin{euleroutput}
+              1             4 
+              3             8 
+\end{euleroutput}
+\begin{eulercomment}
+Jika operannya vektor baris, vektor tersebut diterapkan pada semua kolom A.
+\end{eulercomment}
+\begin{eulerprompt}
+>A*[2,3]
+\end{eulerprompt}
+\begin{euleroutput}
+              2             6 
+              6            12 
+\end{euleroutput}
+\begin{eulercomment}
+Kita dapat membayangkan perkalian ini seolah-olah vektor baris v digandakan hingga
+membentuk matriks yang berukuran sama dengan A.
+\end{eulercomment}
+\begin{eulerprompt}
+>dup([1,2],2) // dup: menduplikasi/menggandakan vektor [1,2] sebanyak 2 kali (baris)
+\end{eulerprompt}
+\begin{euleroutput}
+              1             2 
+              1             2 
+\end{euleroutput}
+\begin{eulerprompt}
+>A*dup([1,2],2) 
+\end{eulerprompt}
+\begin{euleroutput}
+              1             4 
+              3             8 
+\end{euleroutput}
+\begin{eulercomment}
+Hal ini juga berlaku untuk dua vektor yang satu vektor baris dan yang lain vektor
+kolom. Kita hitung i*j untuk i,j dari 1 sampai 5. Triknya adalah mengalikan 1:5 dengan
+transposnya. Bahasa matriks Euler secara otomatis membuat tabel nilai.
+\end{eulercomment}
+\begin{eulerprompt}
+>(1:5)*(1:5)' // hasilkali elemen-elemen vektor baris dan vektor kolom
+\end{eulerprompt}
+\begin{euleroutput}
+              1             2             3             4             5 
+              2             4             6             8            10 
+              3             6             9            12            15 
+              4             8            12            16            20 
+              5            10            15            20            25 
+\end{euleroutput}
+\begin{eulercomment}
+Sekali lagi, ingat bahwa ini bukan perkalian matriks!
+\end{eulercomment}
+\begin{eulerprompt}
+>(1:5).(1:5)' // hasilkali vektor baris dan vektor kolom
+\end{eulerprompt}
+\begin{euleroutput}
+  55
+\end{euleroutput}
+\begin{eulerprompt}
+>sum((1:5)*(1:5)) // sama hasilnya
+\end{eulerprompt}
+\begin{euleroutput}
+  55
+\end{euleroutput}
+\begin{eulercomment}
+Bahkan operator seperti \textless{} atau == bekerja dengan cara yang sama.
+\end{eulercomment}
+\begin{eulerprompt}
+>(1:10)<6 // menguji elemen-elemen yang kurang dari 6
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  1,  1,  1,  1,  0,  0,  0,  0,  0]
+\end{euleroutput}
+\begin{eulercomment}
+Misalnya, kita dapat menghitung banyaknya elemen yang memenuhi suatu kondisi dengan
+fungsi sum().
+\end{eulercomment}
+\begin{eulerprompt}
+>sum((1:10)<6) // banyak elemen yang kurang dari 6
+\end{eulerprompt}
+\begin{euleroutput}
+  5
+\end{euleroutput}
+\begin{eulercomment}
+Euler memiliki operator perbandingan, seperti "==", yang memeriksa kesamaan.
+
+Kita mendapatkan vektor berisi 0 dan 1, di mana 1 berarti benar.
+\end{eulercomment}
+\begin{eulerprompt}
+>t=(1:10)^2; t==25 //menguji elemen2 t yang sama dengan 25 (hanya ada 1)
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  0,  0,  0,  1,  0,  0,  0,  0,  0]
+\end{euleroutput}
+\begin{eulercomment}
+Dari vektor seperti itu, "nonzeros" memilih elemen-elemen yang tidak nol.
+
+Dalam kasus ini, kita mendapatkan indeks semua elemen yang lebih besar dari 50.
+\end{eulercomment}
+\begin{eulerprompt}
+>nonzeros(t>50) //indeks elemen2 t yang lebih besar daripada 50
+\end{eulerprompt}
+\begin{euleroutput}
+  [8,  9,  10]
+\end{euleroutput}
+\begin{eulercomment}
+Tentu saja, kita dapat menggunakan vektor indeks ini untuk mendapatkan nilai-nilai
+yang bersesuaian di t.
+\end{eulercomment}
+\begin{eulerprompt}
+>t[nonzeros(t>50)] //elemen2 t yang lebih besar daripada 50
+\end{eulerprompt}
+\begin{euleroutput}
+  [64,  81,  100]
+\end{euleroutput}
+\begin{eulercomment}
+Sebagai contoh, mari kita cari semua kuadrat dari bilangan 1 sampai 1000 yang bersisa
+5 modulo 11 dan bersisa 3 modulo 13.
+\end{eulercomment}
+\begin{eulerprompt}
+>t=1:1000; nonzeros(mod(t^2,11)==5 && mod(t^2,13)==3)
+\end{eulerprompt}
+\begin{euleroutput}
+  [4,  48,  95,  139,  147,  191,  238,  282,  290,  334,  381,  425,
+  433,  477,  524,  568,  576,  620,  667,  711,  719,  763,  810,  854,
+  862,  906,  953,  997]
+\end{euleroutput}
+\begin{eulercomment}
+EMT tidak sepenuhnya efektif untuk perhitungan bilangan bulat. Secara internal EMT
+memakai bilangan floating point presisi ganda (double). Namun, EMT sering kali sangat
+berguna.
+
+Kita dapat memeriksa keprimaan. Mari kita cari tahu berapa banyak kuadrat ditambah 1
+yang merupakan bilangan prima.
+\end{eulercomment}
+\begin{eulerprompt}
+>t=1:1000; length(nonzeros(isprime(t^2+1)))
+\end{eulerprompt}
+\begin{euleroutput}
+  112
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi nonzeros() hanya berfungsi untuk vektor. Untuk matriks, ada mnonzeros().
+\end{eulercomment}
+\begin{eulerprompt}
+>seed(2); A=random(3,4)
+\end{eulerprompt}
+\begin{euleroutput}
+       0.765761      0.401188      0.406347      0.267829 
+        0.13673      0.390567      0.495975      0.952814 
+       0.548138      0.006085      0.444255      0.539246 
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi ini mengembalikan indeks elemen-elemen yang tidak nol.
+\end{eulercomment}
+\begin{eulerprompt}
+>k=mnonzeros(A<0.4) //indeks elemen2 A yang kurang dari 0,4
+\end{eulerprompt}
+\begin{euleroutput}
+              1             4 
+              2             1 
+              2             2 
+              3             2 
+\end{euleroutput}
+\begin{eulercomment}
+Indeks-indeks ini dapat digunakan untuk mengatur elemen-elemen menjadi suatu nilai.
+\end{eulercomment}
+\begin{eulerprompt}
+>mset(A,k,0) //mengganti elemen2 suatu matriks pada indeks tertentu
+\end{eulerprompt}
+\begin{euleroutput}
+       0.765761      0.401188      0.406347             0 
+              0             0      0.495975      0.952814 
+       0.548138             0      0.444255      0.539246 
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi mset() juga dapat mengatur elemen-elemen pada indeks tersebut menjadi entri
+dari matriks lain.
+\end{eulercomment}
+\begin{eulerprompt}
+>mset(A,k,-random(size(A)))
+\end{eulerprompt}
+\begin{euleroutput}
+       0.765761      0.401188      0.406347     -0.126917 
+      -0.122404     -0.691673      0.495975      0.952814 
+       0.548138     -0.483902      0.444255      0.539246 
+\end{euleroutput}
+\begin{eulercomment}
+Dan kita juga dapat mengambil elemen-elemen tersebut dalam bentuk vektor.
+\end{eulercomment}
+\begin{eulerprompt}
+>mget(A,k)
+\end{eulerprompt}
+\begin{euleroutput}
+  [0.267829,  0.13673,  0.390567,  0.006085]
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi lain yang berguna adalah extrema, yang mengembalikan nilai minimum dan maksimum
+pada setiap baris matriks beserta posisinya.
+\end{eulercomment}
+\begin{eulerprompt}
+>ex=extrema(A)
+\end{eulerprompt}
+\begin{euleroutput}
+       0.267829             4      0.765761             1 
+        0.13673             1      0.952814             4 
+       0.006085             2      0.548138             1 
+\end{euleroutput}
+\begin{eulercomment}
+Kita dapat menggunakannya untuk mengambil nilai maksimum pada setiap baris.
+\end{eulercomment}
+\begin{eulerprompt}
+>ex[,3]'
+\end{eulerprompt}
+\begin{euleroutput}
+  [0.765761,  0.952814,  0.548138]
+\end{euleroutput}
+\begin{eulercomment}
+Tentu saja, ini sama dengan fungsi max().
+\end{eulercomment}
+\begin{eulerprompt}
+>max(A)'
+\end{eulerprompt}
+\begin{euleroutput}
+  [0.765761,  0.952814,  0.548138]
+\end{euleroutput}
+\begin{eulercomment}
+Namun dengan mget(), kita dapat mengambil indeks dan menggunakan informasi ini untuk
+mengambil elemen pada posisi yang sama dari matriks lain.
+\end{eulercomment}
+\begin{eulerprompt}
+>j=(1:rows(A))'|ex[,4], mget(-A,j)
+\end{eulerprompt}
+\begin{euleroutput}
+              1             1 
+              2             4 
+              3             1 
+  [-0.765761,  -0.952814,  -0.548138]
+\end{euleroutput}
+\begin{eulercomment}
+\begin{eulercomment}
+\eulerheading{Fungsi Matriks Lainnya (Membangun Matriks)}
+\begin{eulercomment}
+Untuk membangun matriks, kita dapat menumpuk satu matriks di atas matriks lainnya.
+Jika keduanya tidak memiliki jumlah kolom yang sama, matriks yang lebih pendek akan
+diisi dengan 0.
+\end{eulercomment}
+\begin{eulerprompt}
+>v=1:3; v_v
+\end{eulerprompt}
+\begin{euleroutput}
+              1             2             3 
+              1             2             3 
+\end{euleroutput}
+\begin{eulercomment}
+Demikian pula, kita dapat menempelkan matriks ke sisi matriks lain secara
+berdampingan, jika keduanya memiliki jumlah baris yang sama.
+\end{eulercomment}
+\begin{eulerprompt}
+>A=random(3,4); A|v'
+\end{eulerprompt}
+\begin{euleroutput}
+       0.032444     0.0534171      0.595713      0.564454             1 
+        0.83916      0.175552      0.396988       0.83514             2 
+      0.0257573      0.658585      0.629832      0.770895             3 
+\end{euleroutput}
+\begin{eulercomment}
+Jika jumlah barisnya tidak sama, matriks yang lebih pendek diisi dengan 0.
+
+Ada satu pengecualian untuk aturan ini. Bilangan real yang ditempelkan pada matriks
+akan digunakan sebagai kolom yang diisi dengan bilangan real tersebut.
+\end{eulercomment}
+\begin{eulerprompt}
+>A|1
+\end{eulerprompt}
+\begin{euleroutput}
+       0.032444     0.0534171      0.595713      0.564454             1 
+        0.83916      0.175552      0.396988       0.83514             1 
+      0.0257573      0.658585      0.629832      0.770895             1 
+\end{euleroutput}
+\begin{eulercomment}
+Kita dapat membuat matriks dari vektor baris dan vektor kolom.
+\end{eulercomment}
+\begin{eulerprompt}
+>[v;v]
+\end{eulerprompt}
+\begin{euleroutput}
+              1             2             3 
+              1             2             3 
+\end{euleroutput}
+\begin{eulerprompt}
+>[v',v']
+\end{eulerprompt}
+\begin{euleroutput}
+              1             1 
+              2             2 
+              3             3 
+\end{euleroutput}
+\begin{eulercomment}
+Tujuan utamanya adalah menafsirkan vektor ekspresi untuk vektor kolom.
+\end{eulercomment}
+\begin{eulerprompt}
+>"[x,x^2]"(v')
+\end{eulerprompt}
+\begin{euleroutput}
+              1             1 
+              2             4 
+              3             9 
+\end{euleroutput}
+\begin{eulercomment}
+Untuk mengetahui ukuran A, kita dapat menggunakan fungsi-fungsi berikut.
+\end{eulercomment}
+\begin{eulerprompt}
+>C=zeros(2,4); rows(C), cols(C), size(C), length(C)
+\end{eulerprompt}
+\begin{euleroutput}
+  2
+  4
+  [2,  4]
+  4
+\end{euleroutput}
+\begin{eulercomment}
+Untuk vektor, ada length().
+\end{eulercomment}
+\begin{eulerprompt}
+>length(2:10)
+\end{eulerprompt}
+\begin{euleroutput}
+  9
+\end{euleroutput}
+\begin{eulercomment}
+Ada banyak fungsi lain yang membangkitkan matriks.
+\end{eulercomment}
+\begin{eulerprompt}
+>ones(2,2)
+\end{eulerprompt}
+\begin{euleroutput}
+              1             1 
+              1             1 
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi ini juga dapat digunakan dengan satu parameter. Untuk mendapatkan vektor dengan
+bilangan selain 1, gunakan cara berikut.
+\end{eulercomment}
+\begin{eulerprompt}
+>ones(5)*6
+\end{eulerprompt}
+\begin{euleroutput}
+  [6,  6,  6,  6,  6]
+\end{euleroutput}
+\begin{eulercomment}
+Matriks bilangan acak juga dapat dibangkitkan dengan random (distribusi seragam) atau
+normal (distribusi Gauß).
+\end{eulercomment}
+\begin{eulerprompt}
+>random(2,2)
+\end{eulerprompt}
+\begin{euleroutput}
+        0.66566      0.831835 
+          0.977      0.544258 
+\end{euleroutput}
+\begin{eulercomment}
+Berikut fungsi lain yang berguna, yang menyusun ulang elemen-elemen suatu matriks
+menjadi matriks lain.
+\end{eulercomment}
+\begin{eulerprompt}
+>redim(1:9,3,3) // menyusun elemen2 1, 2, 3, ..., 9 ke bentuk matriks 3x3
+\end{eulerprompt}
+\begin{euleroutput}
+              1             2             3 
+              4             5             6 
+              7             8             9 
+\end{euleroutput}
+\begin{eulercomment}
+Dengan fungsi berikut, kita dapat menggunakan fungsi ini dan fungsi dup untuk menulis
+fungsi rep(), yang mengulang suatu vektor sebanyak n kali.
+\end{eulercomment}
+\begin{eulerprompt}
+>function rep(v,n) := redim(dup(v,n),1,n*cols(v))
+\end{eulerprompt}
+\begin{eulercomment}
+Mari kita uji.
+\end{eulercomment}
+\begin{eulerprompt}
+>rep(1:3,5)
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  2,  3,  1,  2,  3,  1,  2,  3,  1,  2,  3,  1,  2,  3]
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi multdup() menggandakan elemen-elemen suatu vektor.
+\end{eulercomment}
+\begin{eulerprompt}
+>multdup(1:3,5), multdup(1:3,[2,3,2])
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  1,  1,  1,  1,  2,  2,  2,  2,  2,  3,  3,  3,  3,  3]
+  [1,  1,  2,  2,  2,  3,  3]
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi flipx() dan flipy() membalik urutan baris atau kolom suatu matriks. Artinya,
+fungsi flipx() membalik secara horizontal.
+\end{eulercomment}
+\begin{eulerprompt}
+>flipx(1:5) //membalik elemen2 vektor baris
+\end{eulerprompt}
+\begin{euleroutput}
+  [5,  4,  3,  2,  1]
+\end{euleroutput}
+\begin{eulercomment}
+Untuk rotasi, Euler memiliki rotleft() dan rotright().
+\end{eulercomment}
+\begin{eulerprompt}
+>rotleft(1:5) // memutar elemen2 vektor baris
+\end{eulerprompt}
+\begin{euleroutput}
+  [2,  3,  4,  5,  1]
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi khusus drop(v,i) menghapus elemen-elemen dengan indeks pada i dari vektor v.
+\end{eulercomment}
+\begin{eulerprompt}
+>drop(10:20,3)
+\end{eulerprompt}
+\begin{euleroutput}
+  [10,  11,  13,  14,  15,  16,  17,  18,  19,  20]
+\end{euleroutput}
+\begin{eulercomment}
+Perhatikan bahwa vektor i pada drop(v,i) merujuk pada indeks elemen di v, bukan nilai
+elemennya. Jika Anda ingin menghapus elemen berdasarkan nilainya, Anda perlu mencari
+elemen tersebut terlebih dahulu. Fungsi indexof(v,x) dapat digunakan untuk mencari
+elemen x pada vektor v yang terurut.
+\end{eulercomment}
+\begin{eulerprompt}
+>v=primes(50), i=indexof(v,10:20), drop(v,i)
+\end{eulerprompt}
+\begin{euleroutput}
+  [2,  3,  5,  7,  11,  13,  17,  19,  23,  29,  31,  37,  41,  43,  47]
+  [0,  5,  0,  6,  0,  0,  0,  7,  0,  8,  0]
+  [2,  3,  5,  7,  23,  29,  31,  37,  41,  43,  47]
+\end{euleroutput}
+\begin{eulercomment}
+Seperti yang Anda lihat, tidak masalah menyertakan indeks di luar jangkauan (seperti
+0), indeks ganda, atau indeks yang tidak terurut.
+\end{eulercomment}
+\begin{eulerprompt}
+>drop(1:10,shuffle([0,0,5,5,7,12,12]))
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  2,  3,  4,  6,  8,  9,  10]
+\end{euleroutput}
+\begin{eulercomment}
+Ada beberapa fungsi khusus untuk mengatur diagonal atau membangkitkan matriks diagonal.
+
+Kita mulai dengan matriks identitas.
+\end{eulercomment}
+\begin{eulerprompt}
+>A=id(5) // matriks identitas 5x5
+\end{eulerprompt}
+\begin{euleroutput}
+              1             0             0             0             0 
+              0             1             0             0             0 
+              0             0             1             0             0 
+              0             0             0             1             0 
+              0             0             0             0             1 
+\end{euleroutput}
+\begin{eulercomment}
+Kemudian kita atur diagonal bawah (-1) menjadi 1:4.
+\end{eulercomment}
+\begin{eulerprompt}
+>setdiag(A,-1,1:4) //mengganti diagonal di bawah diagonal utama
+\end{eulerprompt}
+\begin{euleroutput}
+              1             0             0             0             0 
+              1             1             0             0             0 
+              0             2             1             0             0 
+              0             0             3             1             0 
+              0             0             0             4             1 
+\end{euleroutput}
+\begin{eulercomment}
+Perhatikan bahwa kita tidak mengubah matriks A. Kita mendapatkan matriks baru sebagai
+hasil setdiag().
+
+Berikut fungsi yang mengembalikan matriks tridiagonal.
+\end{eulercomment}
+\begin{eulerprompt}
+>function tridiag (n,a,b,c) := setdiag(setdiag(b*id(n),1,c),-1,a); ...
+>tridiag(5,1,2,3)
+\end{eulerprompt}
+\begin{euleroutput}
+              2             3             0             0             0 
+              1             2             3             0             0 
+              0             1             2             3             0 
+              0             0             1             2             3 
+              0             0             0             1             2 
+\end{euleroutput}
+\begin{eulercomment}
+Diagonal suatu matriks juga dapat diambil dari matriks tersebut. Sebagai demonstrasi,
+kita susun ulang vektor 1:9 menjadi matriks 3x3.
+\end{eulercomment}
+\begin{eulerprompt}
+>A=redim(1:9,3,3)
+\end{eulerprompt}
+\begin{euleroutput}
+              1             2             3 
+              4             5             6 
+              7             8             9 
+\end{euleroutput}
+\begin{eulercomment}
+Sekarang kita dapat mengambil diagonalnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>d=getdiag(A,0)
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  5,  9]
+\end{euleroutput}
+\begin{eulercomment}
+Misalnya, kita dapat membagi matriks dengan diagonalnya. Bahasa matriks memastikan
+bahwa vektor kolom d diterapkan pada matriks baris demi baris.
+\end{eulercomment}
+\begin{eulerprompt}
+>fraction A/d'
+\end{eulerprompt}
+\begin{euleroutput}
+          1         2         3 
+        4/5         1       6/5 
+        7/9       8/9         1 
+\end{euleroutput}
+\eulerheading{Vektorisasi}
+\begin{eulercomment}
+Hampir semua fungsi di Euler juga berlaku untuk masukan matriks dan vektor, selama hal
+itu masuk akal.
+
+Misalnya, fungsi sqrt() menghitung akar kuadrat semua elemen vektor atau matriks.
+\end{eulercomment}
+\begin{eulerprompt}
+>sqrt(1:3)
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  1.41421,  1.73205]
+\end{euleroutput}
+\begin{eulercomment}
+Jadi Anda dapat dengan mudah membuat tabel nilai. Ini adalah salah satu cara
+menggambar grafik fungsi (alternatifnya menggunakan ekspresi).
+\end{eulercomment}
+\begin{eulerprompt}
+>x=1:0.01:5; y=log(x)/x^2; // terlalu panjang untuk ditampikan
+\end{eulerprompt}
+\begin{eulercomment}
+Dengan ini dan operator titik dua a:delta:b, vektor nilai fungsi dapat dibangkitkan
+dengan mudah.
+
+Pada contoh berikut, kita membangkitkan vektor nilai t[i] dengan jarak 0.1 dari -1
+sampai 1. Kemudian kita membangkitkan vektor nilai fungsi
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+s = t^3-t
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>t=-1:0.1:1; s=t^3-t
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  0.171,  0.288,  0.357,  0.384,  0.375,  0.336,  0.273,  0.192,
+  0.099,  0,  -0.099,  -0.192,  -0.273,  -0.336,  -0.375,  -0.384,
+  -0.357,  -0.288,  -0.171,  0]
+\end{euleroutput}
+\begin{eulercomment}
+EMT memperluas operator untuk skalar, vektor, dan matriks dengan cara yang wajar.
+
+Misalnya, vektor kolom dikali vektor baris diperluas menjadi matriks jika suatu
+operator diterapkan. Pada contoh berikut, v' adalah vektor yang ditranspos (vektor
+kolom).
+\end{eulercomment}
+\begin{eulerprompt}
+>shortest (1:5)*(1:5)'
+\end{eulerprompt}
+\begin{euleroutput}
+       1      2      3      4      5 
+       2      4      6      8     10 
+       3      6      9     12     15 
+       4      8     12     16     20 
+       5     10     15     20     25 
+\end{euleroutput}
+\begin{eulercomment}
+Perhatikan bahwa ini sangat berbeda dari perkalian matriks. Perkalian matriks
+dinyatakan dengan tanda titik "." di EMT.
+\end{eulercomment}
+\begin{eulerprompt}
+>(1:5).(1:5)'
+\end{eulerprompt}
+\begin{euleroutput}
+  55
+\end{euleroutput}
+\begin{eulercomment}
+Secara default, vektor baris dicetak dalam format ringkas.
+\end{eulercomment}
+\begin{eulerprompt}
+>[1,2,3,4]
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  2,  3,  4]
+\end{euleroutput}
+\begin{eulercomment}
+Untuk matriks, operator khusus . menyatakan perkalian matriks, dan A' menyatakan
+transpos. Matriks 1x1 dapat digunakan seperti bilangan real.
+\end{eulercomment}
+\begin{eulerprompt}
+>v:=[1,2]; v.v', %^2
+\end{eulerprompt}
+\begin{euleroutput}
+  5
+  25
+\end{euleroutput}
+\begin{eulercomment}
+Untuk mentranspos matriks, kita menggunakan tanda apostrof.
+\end{eulercomment}
+\begin{eulerprompt}
+>v=1:4; v'
+\end{eulerprompt}
+\begin{euleroutput}
+              1 
+              2 
+              3 
+              4 
+\end{euleroutput}
+\begin{eulercomment}
+Jadi kita dapat menghitung matriks A dikali vektor b.
+\end{eulercomment}
+\begin{eulerprompt}
+>A=[1,2,3,4;5,6,7,8]; A.v'
+\end{eulerprompt}
+\begin{euleroutput}
+             30 
+             70 
+\end{euleroutput}
+\begin{eulercomment}
+Perhatikan bahwa v masih berupa vektor baris. Jadi v'.v berbeda dari v.v'.
+\end{eulercomment}
+\begin{eulerprompt}
+>v'.v
+\end{eulerprompt}
+\begin{euleroutput}
+              1             2             3             4 
+              2             4             6             8 
+              3             6             9            12 
+              4             8            12            16 
+\end{euleroutput}
+\begin{eulercomment}
+v.v' menghitung kuadrat norma v untuk vektor baris v. Hasilnya berupa vektor 1x1, yang
+bekerja seperti bilangan real.
+\end{eulercomment}
+\begin{eulerprompt}
+>v.v'
+\end{eulerprompt}
+\begin{euleroutput}
+  30
+\end{euleroutput}
+\begin{eulercomment}
+Ada pula fungsi norm (beserta banyak fungsi Aljabar Linear lainnya).
+\end{eulercomment}
+\begin{eulerprompt}
+>norm(v)^2
+\end{eulerprompt}
+\begin{euleroutput}
+  30
+\end{euleroutput}
+\begin{eulercomment}
+Operator dan fungsi mengikuti bahasa matriks Euler.
+
+Berikut ringkasan aturannya.
+
+- Fungsi yang diterapkan pada vektor atau matriks diterapkan pada setiap elemen.
+
+- Operator yang bekerja pada dua matriks berukuran sama diterapkan secara berpasangan pada elemen-elemen matriks tersebut.
+
+- Jika kedua matriks berdimensi berbeda, keduanya diperluas dengan cara yang masuk akal sehingga berukuran sama.
+
+Misalnya, nilai skalar dikali vektor mengalikan nilai tersebut dengan setiap elemen
+vektor. Atau matriks dikali vektor (dengan *, bukan .) memperluas vektor ke ukuran
+matriks dengan menggandakannya.
+
+Berikut kasus sederhana dengan operator \textasciicircum{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>[1,2,3]^2
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  4,  9]
+\end{euleroutput}
+\begin{eulercomment}
+Berikut kasus yang lebih rumit. Vektor baris dikali vektor kolom memperluas keduanya
+dengan penggandaan.
+\end{eulercomment}
+\begin{eulerprompt}
+>v:=[1,2,3]; v*v'
+\end{eulerprompt}
+\begin{euleroutput}
+              1             2             3 
+              2             4             6 
+              3             6             9 
+\end{euleroutput}
+\begin{eulercomment}
+Perhatikan bahwa hasilkali skalar menggunakan perkalian matriks, bukan *!
+\end{eulercomment}
+\begin{eulerprompt}
+>v.v'
+\end{eulerprompt}
+\begin{euleroutput}
+  14
+\end{euleroutput}
+\begin{eulercomment}
+Ada banyak fungsi untuk matriks. Kami berikan daftar singkat. Anda sebaiknya membaca
+dokumentasi untuk keterangan lebih lanjut tentang perintah-perintah ini.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+  sum,prod menghitung jumlah dan hasil kali baris-baris
+  cumsum,cumprod melakukan hal yang sama secara kumulatif
+  menghitung nilai ekstrem setiap baris
+  extrema mengembalikan vektor berisi informasi ekstrem
+  diag(A,i) mengembalikan diagonal ke-i
+  setdiag(A,i,v) mengatur diagonal ke-i
+  id(n) matriks identitas
+  det(A) determinan
+  charpoly(A) polinomial karakteristik
+  eigenvalues(A) nilai-nilai eigen
+\end{eulerttcomment}
+\begin{eulerprompt}
+>v*v, sum(v*v), cumsum(v*v)
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  4,  9]
+  14
+  [1,  5,  14]
+\end{euleroutput}
+\begin{eulercomment}
+Operator : membangkitkan vektor baris dengan jarak yang sama, dengan ukuran langkah
+yang bersifat opsional.
+\end{eulercomment}
+\begin{eulerprompt}
+>1:4, 1:2:10
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  2,  3,  4]
+  [1,  3,  5,  7,  9]
+\end{euleroutput}
+\begin{eulercomment}
+Untuk menggabungkan matriks dan vektor, ada operator "\textbar{}" dan "\_".
+\end{eulercomment}
+\begin{eulerprompt}
+>[1,2,3]|[4,5], [1,2,3]_1
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  2,  3,  4,  5]
+              1             2             3 
+              1             1             1 
+\end{euleroutput}
+\begin{eulercomment}
+Elemen matriks dirujuk dengan "A[i,j]".
+\end{eulercomment}
+\begin{eulerprompt}
+>A:=[1,2,3;4,5,6;7,8,9]; A[2,3]
+\end{eulerprompt}
+\begin{euleroutput}
+  6
+\end{euleroutput}
+\begin{eulercomment}
+Untuk vektor baris atau kolom, v[i] adalah elemen ke-i vektor. Untuk matriks, ini
+mengembalikan seluruh baris ke-i matriks.
+\end{eulercomment}
+\begin{eulerprompt}
+>v:=[2,4,6,8]; v[3], A[3]
+\end{eulerprompt}
+\begin{euleroutput}
+  6
+  [7,  8,  9]
+\end{euleroutput}
+\begin{eulercomment}
+Indeks juga dapat berupa vektor baris berisi indeks. Tanda : menyatakan semua indeks.
+\end{eulercomment}
+\begin{eulerprompt}
+>v[1:2], A[:,2]
+\end{eulerprompt}
+\begin{euleroutput}
+  [2,  4]
+              2 
+              5 
+              8 
+\end{euleroutput}
+\begin{eulercomment}
+Bentuk singkat untuk : adalah menghilangkan indeks sama sekali.
+\end{eulercomment}
+\begin{eulerprompt}
+>A[,2:3]
+\end{eulerprompt}
+\begin{euleroutput}
+              2             3 
+              5             6 
+              8             9 
+\end{euleroutput}
+\begin{eulercomment}
+Untuk keperluan vektorisasi, elemen-elemen matriks dapat diakses seolah-olah elemen
+vektor.
+\end{eulercomment}
+\begin{eulerprompt}
+>A\{4\}
+\end{eulerprompt}
+\begin{euleroutput}
+  4
+\end{euleroutput}
+\begin{eulercomment}
+Matriks juga dapat diratakan (flatten) dengan fungsi redim(). Hal ini
+diimplementasikan pada fungsi flatten().
+\end{eulercomment}
+\begin{eulerprompt}
+>redim(A,1,prod(size(A))), flatten(A)
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  2,  3,  4,  5,  6,  7,  8,  9]
+  [1,  2,  3,  4,  5,  6,  7,  8,  9]
+\end{euleroutput}
+\begin{eulercomment}
+Untuk menggunakan matriks sebagai tabel, mari kita kembali ke format default, dan
+menghitung tabel nilai sinus dan kosinus. Perhatikan bahwa sudut dinyatakan dalam
+radian secara default.
+\end{eulercomment}
+\begin{eulerprompt}
+>defformat; w=0°:45°:360°; w=w'; deg(w)
+\end{eulerprompt}
+\begin{euleroutput}
+              0 
+             45 
+             90 
+            135 
+            180 
+            225 
+            270 
+            315 
+            360 
+\end{euleroutput}
+\begin{eulercomment}
+Sekarang kita tambahkan kolom ke matriks.
+\end{eulercomment}
+\begin{eulerprompt}
+>M = deg(w)|w|cos(w)|sin(w)
+\end{eulerprompt}
+\begin{euleroutput}
+              0             0             1             0 
+             45      0.785398      0.707107      0.707107 
+             90        1.5708             0             1 
+            135       2.35619     -0.707107      0.707107 
+            180       3.14159            -1             0 
+            225       3.92699     -0.707107     -0.707107 
+            270       4.71239             0            -1 
+            315       5.49779      0.707107     -0.707107 
+            360       6.28319             1             0 
+\end{euleroutput}
+\begin{eulercomment}
+Dengan bahasa matriks, kita dapat membangkitkan beberapa tabel dari beberapa fungsi
+sekaligus.
+
+Pada contoh berikut, kita menghitung t[j]\textasciicircum{}i untuk i dari 1 sampai n. Kita mendapatkan
+matriks yang setiap barisnya adalah tabel t\textasciicircum{}i untuk satu nilai i. Artinya, matriks
+tersebut memiliki elemen
+\end{eulercomment}
+\begin{eulerformula}
+\[
+a_{i,j} = t_j^i, \quad 1 \le j \le 101, \quad 1 \le i \le n
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Fungsi yang tidak bekerja untuk masukan vektor perlu "divektorkan". Hal ini dapat
+dicapai dengan kata kunci "map" pada definisi fungsi. Dengan demikian fungsi akan
+dievaluasi untuk setiap elemen parameter vektor.
+
+Integrasi numerik integrate() hanya bekerja untuk batas interval skalar. Jadi kita
+perlu memvektorkannya.
+\end{eulercomment}
+\begin{eulerprompt}
+>function map f(x) := integrate("x^x",1,x)
+\end{eulerprompt}
+\begin{eulercomment}
+Kata kunci "map" memvektorkan fungsi. Fungsi sekarang akan bekerja untuk vektor
+bilangan.
+\end{eulercomment}
+\begin{eulerprompt}
+>f([1:5])
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  2.05045,  13.7251,  113.336,  1241.03]
+\end{euleroutput}
+\eulerheading{Submatriks dan Elemen Matriks}
+\begin{eulercomment}
+Untuk mengakses elemen matriks, gunakan notasi kurung siku.
+\end{eulercomment}
+\begin{eulerprompt}
+>A=[1,2,3;4,5,6;7,8,9], A[2,2]
+\end{eulerprompt}
+\begin{euleroutput}
+              1             2             3 
+              4             5             6 
+              7             8             9 
+  5
+\end{euleroutput}
+\begin{eulercomment}
+Kita dapat mengakses satu baris penuh dari matriks.
+\end{eulercomment}
+\begin{eulerprompt}
+>A[2]
+\end{eulerprompt}
+\begin{euleroutput}
+  [4,  5,  6]
+\end{euleroutput}
+\begin{eulercomment}
+Pada vektor baris atau kolom, ini mengembalikan satu elemen vektor.
+\end{eulercomment}
+\begin{eulerprompt}
+>v=1:3; v[2]
+\end{eulerprompt}
+\begin{euleroutput}
+  2
+\end{euleroutput}
+\begin{eulercomment}
+Untuk memastikan Anda mendapatkan baris pertama untuk matriks 1xn maupun mxn, tentukan
+semua kolom dengan indeks kedua yang kosong.
+\end{eulercomment}
+\begin{eulerprompt}
+>A[2,]
+\end{eulerprompt}
+\begin{euleroutput}
+  [4,  5,  6]
+\end{euleroutput}
+\begin{eulercomment}
+Jika indeksnya berupa vektor indeks, Euler akan mengembalikan baris-baris matriks yang
+bersesuaian.
+
+Di sini kita ingin baris pertama dan kedua dari A.
+\end{eulercomment}
+\begin{eulerprompt}
+>A[[1,2]]
+\end{eulerprompt}
+\begin{euleroutput}
+              1             2             3 
+              4             5             6 
+\end{euleroutput}
+\begin{eulercomment}
+Kita bahkan dapat mengurutkan ulang A menggunakan vektor indeks. Tepatnya, di sini
+kita tidak mengubah A, melainkan menghitung versi A yang sudah disusun ulang.
+\end{eulercomment}
+\begin{eulerprompt}
+>A[[3,2,1]]
+\end{eulerprompt}
+\begin{euleroutput}
+              7             8             9 
+              4             5             6 
+              1             2             3 
+\end{euleroutput}
+\begin{eulercomment}
+Trik indeks juga berlaku untuk kolom.
+
+Contoh ini memilih semua baris A dan kolom kedua dan ketiga.
+\end{eulercomment}
+\begin{eulerprompt}
+>A[1:3,2:3]
+\end{eulerprompt}
+\begin{euleroutput}
+              2             3 
+              5             6 
+              8             9 
+\end{euleroutput}
+\begin{eulercomment}
+Sebagai singkatan, ":" menyatakan semua indeks baris atau kolom.
+\end{eulercomment}
+\begin{eulerprompt}
+>A[:,3]
+\end{eulerprompt}
+\begin{euleroutput}
+              3 
+              6 
+              9 
+\end{euleroutput}
+\begin{eulercomment}
+Sebagai alternatif, biarkan indeks pertama kosong.
+\end{eulercomment}
+\begin{eulerprompt}
+>A[,2:3]
+\end{eulerprompt}
+\begin{euleroutput}
+              2             3 
+              5             6 
+              8             9 
+\end{euleroutput}
+\begin{eulercomment}
+Kita juga dapat mengambil baris terakhir dari A.
+\end{eulercomment}
+\begin{eulerprompt}
+>A[-1]
+\end{eulerprompt}
+\begin{euleroutput}
+  [7,  8,  9]
+\end{euleroutput}
+\begin{eulercomment}
+Sekarang mari kita ubah elemen-elemen A dengan memberikan nilai pada submatriks A.
+Perintah ini benar-benar mengubah matriks A yang tersimpan.
+\end{eulercomment}
+\begin{eulerprompt}
+>A[1,1]=4
+\end{eulerprompt}
+\begin{euleroutput}
+              4             2             3 
+              4             5             6 
+              7             8             9 
+\end{euleroutput}
+\begin{eulercomment}
+Kita juga dapat memberikan nilai pada satu baris A.
+\end{eulercomment}
+\begin{eulerprompt}
+>A[1]=[-1,-1,-1]
+\end{eulerprompt}
+\begin{euleroutput}
+             -1            -1            -1 
+              4             5             6 
+              7             8             9 
+\end{euleroutput}
+\begin{eulercomment}
+Kita bahkan dapat memberikan nilai pada submatriks jika ukurannya sesuai.
+\end{eulercomment}
+\begin{eulerprompt}
+>A[1:2,1:2]=[5,6;7,8]
+\end{eulerprompt}
+\begin{euleroutput}
+              5             6            -1 
+              7             8             6 
+              7             8             9 
+\end{euleroutput}
+\begin{eulercomment}
+Selain itu, beberapa cara singkat diperbolehkan.
+\end{eulercomment}
+\begin{eulerprompt}
+>A[1:2,1:2]=0
+\end{eulerprompt}
+\begin{euleroutput}
+              0             0            -1 
+              0             0             6 
+              7             8             9 
+\end{euleroutput}
+\begin{eulercomment}
+Peringatan: indeks di luar batas mengembalikan matriks kosong atau pesan galat,
+bergantung pada pengaturan sistem. Defaultnya adalah pesan galat. Namun ingat bahwa
+indeks negatif dapat digunakan untuk mengakses elemen matriks dengan menghitung dari
+belakang.
+\end{eulercomment}
+\begin{eulerprompt}
+>A[4]
+\end{eulerprompt}
+\begin{euleroutput}
+  Row index 4 out of bounds!
+  Error in:
+  A[4] ...
+      ^
+\end{euleroutput}
+\eulerheading{Pengurutan dan Pengacakan}
+\begin{eulercomment}
+Fungsi sort() mengurutkan vektor baris.
+\end{eulercomment}
+\begin{eulerprompt}
+>sort([5,6,4,8,1,9])
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  4,  5,  6,  8,  9]
+\end{euleroutput}
+\begin{eulercomment}
+Sering kali kita perlu mengetahui indeks vektor yang terurut pada vektor aslinya. Hal
+ini dapat digunakan untuk menyusun ulang vektor lain dengan cara yang sama.
+
+Mari kita acak sebuah vektor.
+\end{eulercomment}
+\begin{eulerprompt}
+>v=shuffle(1:10)
+\end{eulerprompt}
+\begin{euleroutput}
+  [4,  5,  10,  6,  8,  9,  1,  7,  2,  3]
+\end{euleroutput}
+\begin{eulercomment}
+Indeks tersebut memuat urutan yang benar untuk v.
+\end{eulercomment}
+\begin{eulerprompt}
+>\{vs,ind\}=sort(v); v[ind]
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  2,  3,  4,  5,  6,  7,  8,  9,  10]
+\end{euleroutput}
+\begin{eulercomment}
+Hal ini juga berlaku untuk vektor string.
+\end{eulercomment}
+\begin{eulerprompt}
+>s=["a","d","e","a","aa","e"]
+\end{eulerprompt}
+\begin{euleroutput}
+  a
+  d
+  e
+  a
+  aa
+  e
+\end{euleroutput}
+\begin{eulerprompt}
+>\{ss,ind\}=sort(s); ss
+\end{eulerprompt}
+\begin{euleroutput}
+  a
+  a
+  aa
+  d
+  e
+  e
+\end{euleroutput}
+\begin{eulercomment}
+Seperti yang Anda lihat, posisi entri ganda agak acak.
+\end{eulercomment}
+\begin{eulerprompt}
+>ind
+\end{eulerprompt}
+\begin{euleroutput}
+  [4,  1,  5,  2,  6,  3]
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi unique mengembalikan daftar terurut dari elemen-elemen unik suatu vektor.
+\end{eulercomment}
+\begin{eulerprompt}
+>intrandom(1,10,10), unique(%)
+\end{eulerprompt}
+\begin{euleroutput}
+  [4,  4,  9,  2,  6,  5,  10,  6,  5,  1]
+  [1,  2,  4,  5,  6,  9,  10]
+\end{euleroutput}
+\begin{eulercomment}
+Hal ini juga berlaku untuk vektor string.
+\end{eulercomment}
+\begin{eulerprompt}
+>unique(s)
+\end{eulerprompt}
+\begin{euleroutput}
+  a
+  aa
+  d
+  e
+\end{euleroutput}
+\eulerheading{Aljabar Linear}
+\begin{eulercomment}
+EMT memiliki banyak fungsi untuk menyelesaikan sistem linear, sistem jarang (sparse),
+atau masalah regresi.
+
+Untuk sistem linear Ax=b, Anda dapat menggunakan algoritma Gauss, matriks invers, atau
+linear fit. Operator A\textbackslash{}b menggunakan versi algoritma Gauss.
+\end{eulercomment}
+\begin{eulerprompt}
+>A=[1,2;3,4]; b=[5;6]; A\(\backslash\)b
+\end{eulerprompt}
+\begin{euleroutput}
+             -4 
+            4.5 
+\end{euleroutput}
+\begin{eulercomment}
+Sebagai contoh lain, kita bangkitkan matriks 200x200 dan jumlah baris-barisnya.
+Kemudian kita selesaikan Ax=b menggunakan matriks invers. Kita mengukur galat sebagai
+simpangan maksimum semua elemen dari 1, yang tentu saja merupakan solusi yang benar.
+\end{eulercomment}
+\begin{eulerprompt}
+>A=normal(200,200); b=sum(A); longest totalmax(abs(inv(A).b-1))
+\end{eulerprompt}
+\begin{euleroutput}
+    8.790745908981989e-13 
+\end{euleroutput}
+\begin{eulercomment}
+Jika sistem tidak memiliki solusi, linear fit meminimalkan norma galat Ax-b.
+\end{eulercomment}
+\begin{eulerprompt}
+>A=[1,2,3;4,5,6;7,8,9]
+\end{eulerprompt}
+\begin{euleroutput}
+              1             2             3 
+              4             5             6 
+              7             8             9 
+\end{euleroutput}
+\begin{eulercomment}
+Determinan matriks ini adalah 0.
+\end{eulercomment}
+\begin{eulerprompt}
+>det(A)
+\end{eulerprompt}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\eulerheading{Matriks Simbolik}
+\begin{eulercomment}
+Maxima memiliki matriks simbolik. Tentu saja, Maxima dapat digunakan untuk masalah
+aljabar linear sederhana seperti ini. Kita dapat mendefinisikan matriks untuk Euler
+dan Maxima dengan \&:=, lalu menggunakannya dalam ekspresi simbolik. Bentuk [...] yang
+biasa untuk mendefinisikan matriks dapat digunakan di Euler untuk mendefinisikan
+matriks simbolik.
+\end{eulercomment}
+\begin{eulerprompt}
+>A &= [a,1,1;1,a,1;1,1,a]; $A
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\begin{pmatrix}a & 1 & 1 \\ 1 & a & 1 \\ 1 & 1 & a \\ \end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&det(A), $&factor(%)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+a\,\left(a^2-1\right)-2\,a+2
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+\left(a-1\right)^2\,\left(a+2\right)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&invert(A) with a=0
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\begin{pmatrix}-\frac{1}{2} & \frac{1}{2} & \frac{1}{2} \\ \frac{1
+ }{2} & -\frac{1}{2} & \frac{1}{2} \\ \frac{1}{2} & \frac{1}{2} & -
+ \frac{1}{2} \\ \end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>A &= [1,a;b,2]; $A
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\begin{pmatrix}1 & a \\ b & 2 \\ \end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Seperti semua variabel simbolik, matriks-matriks ini dapat digunakan dalam ekspresi
+simbolik lainnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&det(A-x*ident(2)), $&solve(%,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(1-x\right)\,\left(2-x\right)-a\,b
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+\left[ x=\frac{3-\sqrt{4\,a\,b+1}}{2} , x=\frac{\sqrt{4\,a\,b+1}+3
+ }{2} \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Nilai eigen juga dapat dihitung secara otomatis. Hasilnya berupa vektor yang berisi
+dua vektor: nilai-nilai eigen dan multiplisitasnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&eigenvalues([a,1;1,a])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left[ a-1 , a+1 \right]  , \left[ 1 , 1 \right]  \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Untuk mengambil vektor eigen tertentu diperlukan pengindeksan yang cermat.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&eigenvectors([a,1;1,a]), &%[2][1][1]
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left[ \left[ a-1 , a+1 \right]  , \left[ 1 , 1 \right] 
+  \right]  , \left[ \left[ \left[ 1 , -1 \right]  \right]  , \left[ 
+ \left[ 1 , 1 \right]  \right]  \right]  \right] 
+\]
+\end{eulerformula}
+\begin{euleroutput}
+  
+                                 [1, - 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Matriks simbolik dapat dievaluasi secara numerik di Euler seperti ekspresi simbolik
+lainnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>A(a=4,b=5)
+\end{eulerprompt}
+\begin{euleroutput}
+              1             4 
+              5             2 
+\end{euleroutput}
+\begin{eulercomment}
+Pada ekspresi simbolik, gunakan with.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&A with [a=4,b=5]
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\begin{pmatrix}1 & 4 \\ 5 & 2 \\ \end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Akses ke baris matriks simbolik bekerja seperti pada matriks numerik.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&A[1]
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ 1 , a \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Ekspresi simbolik dapat memuat penetapan nilai. Dan hal itu mengubah matriks A.
+\end{eulercomment}
+\begin{eulerprompt}
+>&A[1,1]:=t+1; $&A
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\begin{pmatrix}t+1 & a \\ b & 2 \\ \end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Ada fungsi simbolik di Maxima untuk membuat vektor dan matriks. Untuk itu, rujuklah
+dokumentasi Maxima atau tutorial tentang Maxima di EMT.
+\end{eulercomment}
+\begin{eulerprompt}
+>v &= makelist(1/(i+j),i,1,3); $v
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \frac{1}{j+1} , \frac{1}{j+2} , \frac{1}{j+3} \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerprompt}
+>B &:= [1,2;3,4]; $B, $&invert(B)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\begin{pmatrix}1 & 2 \\ 3 & 4 \\ \end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+\begin{pmatrix}-2 & 1 \\ \frac{3}{2} & -\frac{1}{2} \\ 
+ \end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasilnya dapat dievaluasi secara numerik di Euler. Untuk informasi lebih lanjut
+tentang Maxima, lihat pengantar Maxima.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&invert(B)()
+\end{eulerprompt}
+\begin{euleroutput}
+             -2             1 
+            1.5          -0.5 
+\end{euleroutput}
+\begin{eulercomment}
+Euler juga memiliki fungsi xinv() yang andal, yang berusaha lebih keras dan
+mendapatkan hasil yang lebih eksak.
+
+Perhatikan bahwa dengan \&:= matriks B telah didefinisikan sebagai simbolik pada
+ekspresi simbolik dan sebagai numerik pada ekspresi numerik. Jadi kita dapat
+menggunakannya di sini.
+\end{eulercomment}
+\begin{eulerprompt}
+>longest B.xinv(B)
+\end{eulerprompt}
+\begin{euleroutput}
+                        1                       0 
+                        0                       1 
+\end{euleroutput}
+\begin{eulercomment}
+Misalnya, nilai eigen A dapat dihitung secara numerik.
+\end{eulercomment}
+\begin{eulerprompt}
+>A=[1,2,3;4,5,6;7,8,9]; real(eigenvalues(A))
+\end{eulerprompt}
+\begin{euleroutput}
+  [16.1168,  -1.11684,  0]
+\end{euleroutput}
+\begin{eulercomment}
+Atau secara simbolik. Lihat tutorial tentang Maxima untuk keterangan lebih lanjut.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&eigenvalues(@A)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left[ \frac{15-3\,\sqrt{33}}{2} , \frac{3\,\sqrt{33}+15}{2}
+  , 0 \right]  , \left[ 1 , 1 , 1 \right]  \right] 
+\]
+\end{eulerformula}
+\eulerheading{Nilai Numerik dalam Ekspresi Simbolik}
+\begin{eulercomment}
+Ekspresi simbolik hanyalah string yang memuat ekspresi. Jika kita ingin mendefinisikan
+suatu nilai baik untuk ekspresi simbolik maupun ekspresi numerik, kita harus
+menggunakan "\&:=".
+\end{eulercomment}
+\begin{eulerprompt}
+>A &:= [1,pi;4,5]
+\end{eulerprompt}
+\begin{euleroutput}
+              1       3.14159 
+              4             5 
+\end{euleroutput}
+\begin{eulercomment}
+Masih ada perbedaan antara bentuk numerik dan simbolik. Ketika matriks dipindahkan ke
+bentuk simbolik, hampiran pecahan akan digunakan untuk bilangan real.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&A
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\begin{pmatrix}1 & \frac{1146408}{364913} \\ 4 & 5 \\ \end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Untuk menghindarinya, ada fungsi "mxmset(variabel)".
+\end{eulercomment}
+\begin{eulerprompt}
+>mxmset(A); $&A
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\begin{pmatrix}1 & 3.141592653589793 \\ 4 & 5 \\ \end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Maxima juga dapat menghitung dengan bilangan floating point, bahkan dengan bilangan
+floating point besar (big float) dengan 32 digit. Namun evaluasinya jauh lebih lambat.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&bfloat(sqrt(2)), $&float(sqrt(2))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+1.4142135623730950488016887242097_B \times 10^{0}
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+1.414213562373095
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Ketelitian bilangan floating point besar dapat diubah.
+\end{eulercomment}
+\begin{eulerprompt}
+>&fpprec:=100; &bfloat(pi)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+          3.14159265358979323846264338327950288419716939937510582097494\(\backslash\)
+  4592307816406286208998628034825342117068b0
+  
+\end{euleroutput}
+\begin{eulercomment}
+Variabel numerik dapat digunakan dalam ekspresi simbolik mana pun dengan "@var".
+
+Perhatikan bahwa hal ini hanya diperlukan jika variabel tersebut didefinisikan dengan
+":=" atau "=" sebagai variabel numerik.
+\end{eulercomment}
+\begin{eulerprompt}
+>B:=[1,pi;3,4]; $&det(@B)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+-5.424777960769379
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\begin{eulercomment}
+\eulerheading{Demo - Suku Bunga}
+\begin{eulercomment}
+Berikut ini, kita menggunakan Euler Math Toolbox (EMT) untuk menghitung suku bunga.
+Kita melakukannya secara numerik dan simbolik untuk menunjukkan bagaimana Euler dapat
+dipakai menyelesaikan masalah kehidupan nyata.
+
+Misalkan Anda memiliki modal awal 5000 (katakanlah dalam dolar).
+\end{eulercomment}
+\begin{eulerprompt}
+>K=5000
+\end{eulerprompt}
+\begin{euleroutput}
+  5000
+\end{euleroutput}
+\begin{eulercomment}
+Sekarang kita asumsikan suku bunga 3\% per tahun. Mari kita tambahkan satu bunga
+sederhana dan hitung hasilnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>K*1.03
+\end{eulerprompt}
+\begin{euleroutput}
+  5150
+\end{euleroutput}
+\begin{eulercomment}
+Euler juga memahami sintaks berikut.
+\end{eulercomment}
+\begin{eulerprompt}
+>K+K*3%
+\end{eulerprompt}
+\begin{euleroutput}
+  5150
+\end{euleroutput}
+\begin{eulercomment}
+Namun lebih mudah menggunakan faktor
+\end{eulercomment}
+\begin{eulerprompt}
+>q=1+3%, K*q
+\end{eulerprompt}
+\begin{euleroutput}
+  1.03
+  5150
+\end{euleroutput}
+\begin{eulercomment}
+Untuk 10 tahun, kita cukup mengalikan faktor-faktornya dan mendapatkan nilai akhir
+dengan bunga majemuk.
+\end{eulercomment}
+\begin{eulerprompt}
+>K*q^10
+\end{eulerprompt}
+\begin{euleroutput}
+  6719.58189672
+\end{euleroutput}
+\begin{eulercomment}
+Untuk keperluan kita, kita dapat mengatur format menjadi 2 digit di belakang titik
+desimal.
+\end{eulercomment}
+\begin{eulerprompt}
+>format(12,2); K*q^10
+\end{eulerprompt}
+\begin{euleroutput}
+      6719.58 
+\end{euleroutput}
+\begin{eulercomment}
+Mari kita cetak hasil yang dibulatkan ke 2 digit dalam sebuah kalimat lengkap.
+\end{eulercomment}
+\begin{eulerprompt}
+>"Starting from " + K + "$ you get " + round(K*q^10,2) + "$."
+\end{eulerprompt}
+\begin{euleroutput}
+  Starting from 5000$ you get 6719.58$.
+\end{euleroutput}
+\begin{eulercomment}
+Bagaimana jika kita ingin mengetahui hasil antara dari tahun ke-1 sampai ke-9? Untuk
+ini, bahasa matriks Euler sangat membantu. Anda tidak perlu menulis perulangan, cukup
+ketik
+\end{eulercomment}
+\begin{eulerprompt}
+>K*q^(0:10)
+\end{eulerprompt}
+\begin{euleroutput}
+  Real 1 x 11 matrix
+  
+      5000.00     5150.00     5304.50     5463.64     ...
+\end{euleroutput}
+\begin{eulercomment}
+Bagaimana keajaiban ini bekerja? Pertama, ekspresi 0:10 mengembalikan vektor bilangan
+bulat.
+\end{eulercomment}
+\begin{eulerprompt}
+>short 0:10
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  1,  2,  3,  4,  5,  6,  7,  8,  9,  10]
+\end{euleroutput}
+\begin{eulercomment}
+Kemudian semua operator dan fungsi di Euler dapat diterapkan pada vektor elemen demi
+elemen. Jadi
+\end{eulercomment}
+\begin{eulerprompt}
+>short q^(0:10)
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  1.03,  1.0609,  1.0927,  1.1255,  1.1593,  1.1941,  1.2299,
+  1.2668,  1.3048,  1.3439]
+\end{euleroutput}
+\begin{eulercomment}
+adalah vektor faktor q\textasciicircum{}0 sampai q\textasciicircum{}10. Vektor ini dikalikan dengan K, dan kita
+mendapatkan vektor nilai.
+\end{eulercomment}
+\begin{eulerprompt}
+>VK=K*q^(0:10);
+\end{eulerprompt}
+\begin{eulercomment}
+Tentu saja, cara yang realistis untuk menghitung bunga ini adalah membulatkan ke sen
+terdekat setelah setiap tahun. Mari kita tambahkan fungsi untuk itu.
+\end{eulercomment}
+\begin{eulerprompt}
+>function oneyear (K) := round(K*q,2)
+\end{eulerprompt}
+\begin{eulercomment}
+Mari kita bandingkan kedua hasil, dengan dan tanpa pembulatan.
+\end{eulercomment}
+\begin{eulerprompt}
+>longest oneyear(1234.57), longest 1234.57*q
+\end{eulerprompt}
+\begin{euleroutput}
+                  1271.61 
+                1271.6071 
+\end{euleroutput}
+\begin{eulercomment}
+Sekarang tidak ada rumus sederhana untuk tahun ke-n, dan kita harus melakukan
+perulangan sepanjang tahun. Euler menyediakan banyak solusi untuk ini.
+
+Cara termudah adalah fungsi iterate, yang mengiterasi suatu fungsi sebanyak beberapa
+kali.
+\end{eulercomment}
+\begin{eulerprompt}
+>VKr=iterate("oneyear",5000,10)
+\end{eulerprompt}
+\begin{euleroutput}
+  Real 1 x 11 matrix
+  
+      5000.00     5150.00     5304.50     5463.64     ...
+\end{euleroutput}
+\begin{eulercomment}
+Kita dapat mencetaknya dengan cara yang ramah, menggunakan format kita dengan tempat
+desimal tetap.
+\end{eulercomment}
+\begin{eulerprompt}
+>VKr'
+\end{eulerprompt}
+\begin{euleroutput}
+      5000.00 
+      5150.00 
+      5304.50 
+      5463.64 
+      5627.55 
+      5796.38 
+      5970.27 
+      6149.38 
+      6333.86 
+      6523.88 
+      6719.60 
+\end{euleroutput}
+\begin{eulercomment}
+Untuk mengambil elemen tertentu dari vektor, kita menggunakan indeks dalam kurung siku.
+\end{eulercomment}
+\begin{eulerprompt}
+>VKr[2], VKr[1:3]
+\end{eulerprompt}
+\begin{euleroutput}
+      5150.00 
+      5000.00     5150.00     5304.50 
+\end{euleroutput}
+\begin{eulercomment}
+Mengejutkannya, kita juga dapat menggunakan vektor indeks. Ingat bahwa 1:3
+menghasilkan vektor [1,2,3].
+
+Mari kita bandingkan elemen terakhir dari nilai yang dibulatkan dengan nilai penuhnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>VKr[-1], VK[-1]
+\end{eulerprompt}
+\begin{euleroutput}
+      6719.60 
+      6719.58 
+\end{euleroutput}
+\begin{eulercomment}
+Selisihnya sangat kecil.
+
+\begin{eulercomment}
+\eulerheading{Menyelesaikan Persamaan}
+\begin{eulercomment}
+Sekarang kita ambil fungsi yang lebih lanjut, yang menambahkan sejumlah uang tertentu
+setiap tahun.
+\end{eulercomment}
+\begin{eulerprompt}
+>function onepay (K) := K*q+R
+\end{eulerprompt}
+\begin{eulercomment}
+Kita tidak perlu menentukan q atau R pada definisi fungsi. Hanya ketika kita
+menjalankan perintahnya, kita harus menentukan nilai-nilai tersebut. Kita pilih R=200.
+\end{eulercomment}
+\begin{eulerprompt}
+>R=200; iterate("onepay",5000,10)
+\end{eulerprompt}
+\begin{euleroutput}
+  Real 1 x 11 matrix
+  
+      5000.00     5350.00     5710.50     6081.82     ...
+\end{euleroutput}
+\begin{eulercomment}
+Bagaimana jika kita mengambil jumlah yang sama setiap tahun?
+\end{eulercomment}
+\begin{eulerprompt}
+>R=-200; iterate("onepay",5000,10)
+\end{eulerprompt}
+\begin{euleroutput}
+  Real 1 x 11 matrix
+  
+      5000.00     4950.00     4898.50     4845.45     ...
+\end{euleroutput}
+\begin{eulercomment}
+Kita melihat bahwa uangnya berkurang. Jelas, jika kita hanya mendapat bunga 150 pada
+tahun pertama, tetapi mengambil 200, kita kehilangan uang setiap tahun.
+
+Bagaimana kita menentukan berapa tahun uang tersebut akan bertahan? Kita harus menulis
+perulangan untuk ini. Cara termudah adalah mengiterasi cukup lama.
+\end{eulercomment}
+\begin{eulerprompt}
+>VKR=iterate("onepay",5000,50)
+\end{eulerprompt}
+\begin{euleroutput}
+  Real 1 x 51 matrix
+  
+      5000.00     4950.00     4898.50     4845.45     ...
+\end{euleroutput}
+\begin{eulercomment}
+Dengan bahasa matriks, kita dapat menentukan nilai negatif pertama dengan cara berikut.
+\end{eulercomment}
+\begin{eulerprompt}
+>min(nonzeros(VKR<0))
+\end{eulerprompt}
+\begin{euleroutput}
+        48.00 
+\end{euleroutput}
+\begin{eulercomment}
+Alasannya adalah nonzeros(VKR\textless{}0) mengembalikan vektor indeks i di mana VKR[i]\textless{}0, dan
+min menghitung indeks minimumnya.
+
+Karena vektor selalu dimulai dengan indeks 1, jawabannya adalah 47 tahun.
+
+Fungsi iterate() memiliki satu trik lagi. Fungsi ini dapat menerima kondisi akhir
+sebagai argumen. Kemudian fungsi ini akan mengembalikan nilai dan banyaknya iterasi.
+\end{eulercomment}
+\begin{eulerprompt}
+>\{x,n\}=iterate("onepay",5000,till="x<0"); x, n,
+\end{eulerprompt}
+\begin{euleroutput}
+       -19.83 
+        47.00 
+\end{euleroutput}
+\begin{eulercomment}
+Mari kita coba menjawab pertanyaan yang lebih terbuka. Misalkan kita tahu bahwa
+nilainya 0 setelah 50 tahun. Berapa suku bunganya?
+
+Ini adalah pertanyaan yang hanya dapat dijawab secara numerik. Di bawah, kita akan
+menurunkan rumus yang diperlukan. Kemudian Anda akan melihat bahwa tidak ada rumus
+mudah untuk suku bunga. Namun untuk sekarang, kita menargetkan solusi numerik.
+
+Langkah pertama adalah mendefinisikan fungsi yang melakukan iterasi sebanyak n kali.
+Kita tambahkan semua parameter ke fungsi ini.
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(K,R,P,n) := iterate("x*(1+P/100)+R",K,n;P,R)[-1]
+\end{eulerprompt}
+\begin{eulercomment}
+Iterasinya sama seperti di atas
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x_{n+1} = x_n \cdot \left(1+ \frac{P}{100}\right) + R
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Namun kita tidak lagi menggunakan nilai global R dalam ekspresi kita. Fungsi seperti
+iterate() memiliki trik khusus di Euler. Anda dapat meneruskan nilai variabel dalam
+ekspresi sebagai parameter titik koma. Dalam kasus ini P dan R.
+
+Selain itu, kita hanya tertarik pada nilai terakhir. Jadi kita ambil indeks [-1].
+
+Mari kita coba uji.
+\end{eulercomment}
+\begin{eulerprompt}
+>f(5000,-200,3,47)
+\end{eulerprompt}
+\begin{euleroutput}
+       -19.83 
+\end{euleroutput}
+\begin{eulercomment}
+Sekarang kita dapat menyelesaikan masalah kita.
+\end{eulercomment}
+\begin{eulerprompt}
+>solve("f(5000,-200,x,50)",3)
+\end{eulerprompt}
+\begin{euleroutput}
+         3.15 
+\end{euleroutput}
+\begin{eulercomment}
+Rutin solve menyelesaikan ekspresi=0 untuk variabel x. Jawabannya adalah 3.15\% per
+tahun. Kita ambil nilai awal 3\% untuk algoritma. Fungsi solve() selalu memerlukan
+nilai awal.
+
+Kita dapat menggunakan fungsi yang sama untuk menyelesaikan pertanyaan berikut: Berapa
+banyak yang dapat kita ambil per tahun agar modal awal habis setelah 20 tahun dengan
+asumsi suku bunga 3\% per tahun.
+\end{eulercomment}
+\begin{eulerprompt}
+>solve("f(5000,x,3,20)",-200)
+\end{eulerprompt}
+\begin{euleroutput}
+      -336.08 
+\end{euleroutput}
+\begin{eulercomment}
+Perhatikan bahwa kita tidak dapat menyelesaikan untuk banyaknya tahun, karena fungsi
+kita mengasumsikan n sebagai bilangan bulat.
+
+\end{eulercomment}
+\eulersubheading{Solusi Simbolik Masalah Suku Bunga}
+\begin{eulercomment}
+Kita dapat menggunakan bagian simbolik Euler untuk mempelajari masalah ini. Pertama
+kita definisikan fungsi onepay() secara simbolik.
+\end{eulercomment}
+\begin{eulerprompt}
+>function op(K) &= K*q+R; $&op(K)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+R+q\,K
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Sekarang kita dapat mengiterasikannya.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&op(op(op(op(K)))), $&expand(%)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+q\,\left(q\,\left(q\,\left(R+q\,K\right)+R\right)+R\right)+R
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+q^3\,R+q^2\,R+q\,R+R+q^4\,K
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Kita melihat suatu pola. Setelah n periode kita memiliki
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+K_n = q^n K + R (1+q+\ldots+q^{n-1}) = q^n K + \frac{q^n-1}{q-1} R
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Rumus tersebut adalah rumus deret geometri, yang dikenal oleh Maxima.
+\end{eulercomment}
+\begin{eulerprompt}
+>&sum(q^k,k,0,n-1); $& % = ev(%,simpsum)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\sum_{k=0}^{n-1}{q^{k}}=\frac{q^{n}-1}{q-1}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Ini agak rumit. Jumlah tersebut dievaluasi dengan penanda "simpsum" untuk
+menyederhanakannya menjadi hasil bagi.
+
+Mari kita buat fungsi untuk ini.
+\end{eulercomment}
+\begin{eulerprompt}
+>function fs(K,R,P,n) &= (1+P/100)^n*K + ((1+P/100)^n-1)/(P/100)*R; $&fs(K,R,P,n)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{100\,\left(\left(\frac{P}{100}+1\right)^{n}-1\right)\,R}{P}+K
+ \,\left(\frac{P}{100}+1\right)^{n}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Fungsi ini melakukan hal yang sama seperti fungsi f kita sebelumnya. Namun lebih
+efektif.
+\end{eulercomment}
+\begin{eulerprompt}
+>longest f(5000,-200,3,47), longest fs(5000,-200,3,47)
+\end{eulerprompt}
+\begin{euleroutput}
+       -19.82504734650985 
+       -19.82504734652684 
+\end{euleroutput}
+\begin{eulercomment}
+Sekarang kita dapat menggunakannya untuk menanyakan waktu n. Kapan modal kita habis?
+Tebakan awal kita adalah 30 tahun.
+\end{eulercomment}
+\begin{eulerprompt}
+>solve("fs(5000,-330,3,x)",30)
+\end{eulerprompt}
+\begin{euleroutput}
+        20.51 
+\end{euleroutput}
+\begin{eulercomment}
+Jawaban ini menyatakan bahwa nilainya akan negatif setelah 21 tahun.
+
+Kita juga dapat menggunakan sisi simbolik Euler untuk menghitung rumus pembayaran.
+
+Misalkan kita memperoleh pinjaman sebesar K, dan membayar n kali cicilan sebesar R
+(dimulai setelah tahun pertama) dengan sisa utang Kn (pada saat pembayaran terakhir).
+Rumusnya jelas
+\end{eulercomment}
+\begin{eulerprompt}
+>equ &= fs(K,R,P,n)=Kn; $&equ
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{100\,\left(\left(\frac{P}{100}+1\right)^{n}-1\right)\,R}{P}+K
+ \,\left(\frac{P}{100}+1\right)^{n}={\it Kn}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Biasanya rumus ini dinyatakan dalam bentuk
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+i = \frac{P}{100}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>equ &= (equ with P=100*i); $&equ
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{\left(\left(i+1\right)^{n}-1\right)\,R}{i}+\left(i+1\right)^{
+ n}\,K={\it Kn}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Kita dapat menyelesaikan untuk cicilan R secara simbolik.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&solve(equ,R)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ R=\frac{i\,{\it Kn}-i\,\left(i+1\right)^{n}\,K}{\left(i+1
+ \right)^{n}-1} \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Seperti yang Anda lihat dari rumus tersebut, fungsi ini menghasilkan galat floating
+point untuk i=0. Namun Euler tetap menggambarnya.
+
+Tentu saja, kita memiliki limit berikut.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&limit(R(5000,0,x,10),x,0)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\rightarrow 0}{R\left(5000 , 0 , x , 10\right)}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jelas bahwa tanpa bunga kita harus membayar kembali 10 cicilan sebesar 500.
+
+Persamaan tersebut juga dapat diselesaikan untuk n. Tampilannya lebih bagus jika kita
+menerapkan sedikit penyederhanaan.
+\end{eulercomment}
+\begin{eulerprompt}
+>fn &= solve(equ,n) | ratsimp; $&fn
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ n=\frac{\log \left(\frac{R+i\,{\it Kn}}{R+i\,K}\right)}{
+ \log \left(i+1\right)} \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\begin{eulercomment}
+\eulerheading{Catatan Mahasiswa}
+\begin{eulercomment}
+Nama : Jihan Nafisa Azzahra
+NIM  : 25030630113
+
+Catatan: seluruh teks bahasa Inggris pada notebook ini telah diterjemahkan ke bahasa Indonesia.
+Bagian di bawah ini (uraian materi, grafik, dan latihan) ditambahkan setelah tutorial.
+
+
+\begin{eulercomment}
+\eulerheading{Uraian Materi (Teori) Aljabar}
+\begin{eulercomment}
+Bagian ini merangkum teori Aljabar yang berkaitan dengan perhitungan pada notebook
+ini, mengikuti urutan topik pada berkas latihan (Bab R, Bab 3, dan Bab 4 buku Aljabar
+dan Trigonometri). Rumus dan definisi disusun ulang dalam bahasa Indonesia berdasarkan
+materi standar Aljabar, Kalkulus, dan Trigonometri. Setiap subtopik dilanjutkan dengan
+contoh perhitungan memakai EMT.
+
+
+\end{eulercomment}
+\eulersubheading{1. Eksponen Bilangan Bulat dan Notasi Ilmiah}
+\begin{eulercomment}
+Untuk a tidak nol dan m, n bilangan bulat berlaku sifat-sifat eksponen berikut.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+a^0=1,\quad a^{-n}=\frac{1}{a^n},\quad a^m\cdot a^n=a^{m+n},\quad \frac{a^m}{a^n}=a^{m-n},\quad (a^m)^n=a^{mn},\quad (ab)^n=a^nb^n,\quad \left(\frac{a}{b}\right)^n=\frac{a^n}{b^n}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Notasi ilmiah menulis bilangan sebagai N x 10\textasciicircum{}k dengan 1 \textless{}= N \textless{} 10 dan k bilangan
+bulat. Urutan operasi hitung: kurung, pangkat, perkalian/pembagian (dari kiri ke
+kanan), kemudian penjumlahan/pengurangan.
+
+Bunga majemuk dan rencana tabungan memakai eksponen. Jika modal P diinvestasikan
+dengan suku bunga tahunan r yang dimajemukkan n kali per tahun selama t tahun, nilai
+akhirnya adalah A = P(1+r/n)\textasciicircum{}(nt). Untuk setoran bulanan sebesar P selama t tahun,
+jumlah tabungan adalah S = P[(1+r/12)\textasciicircum{}(12t) - 1]/(r/12).
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+A=P\left(1+\frac{r}{n}\right)^{nt},\qquad S=P\cdot\frac{\left(1+\frac{r}{12}\right)^{12t}-1}{\frac{r}{12}}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{2. Penjumlahan, Pengurangan, dan Perkalian Polinomial}
+\begin{eulercomment}
+Polinomial adalah jumlah suku-suku berbentuk c x\textasciicircum{}n dengan n bilangan cacah. Derajat
+polinomial adalah pangkat tertinggi variabelnya. Penjumlahan dan pengurangan dilakukan
+dengan menggabungkan suku-suku sejenis. Perkalian memakai sifat distributif. Hasil
+kali istimewa yang sering dipakai adalah
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(A+B)^2=A^2+2AB+B^2,\quad (A-B)^2=A^2-2AB+B^2,\quad (A+B)(A-B)=A^2-B^2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{3. Faktorisasi Polinomial}
+\begin{eulercomment}
+Faktorisasi adalah menulis polinomial sebagai hasil kali polinomial berderajat lebih
+rendah. Langkahnya: (1) keluarkan faktor persekutuan terbesar, (2) periksa pola
+selisih kuadrat, kuadrat sempurna, jumlah/selisih kubik, (3) faktorkan trinomial
+dengan mencari dua bilangan yang hasil kali dan jumlahnya sesuai, (4) faktorkan dengan
+pengelompokan untuk empat suku.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+A^2-B^2=(A-B)(A+B),\quad A^3+B^3=(A+B)(A^2-AB+B^2),\quad A^3-B^3=(A-B)(A^2+AB+B^2)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{4. Ekspresi Rasional}
+\begin{eulercomment}
+Ekspresi rasional adalah hasil bagi dua polinomial. Domainnya adalah semua bilangan
+real yang tidak membuat penyebut sama dengan nol. Untuk menyederhanakan, faktorkan
+pembilang dan penyebut lalu coret faktor yang sama. Perkalian dilakukan dengan
+mengalikan pembilang dan penyebut, pembagian dengan mengalikan kebalikan pembagi, dan
+penjumlahan/pengurangan dengan menyamakan penyebut (KPK penyebut).
+
+
+\end{eulercomment}
+\eulersubheading{5. Bilangan Kompleks}
+\begin{eulercomment}
+Satuan imajiner i memenuhi i\textasciicircum{}2 = -1, sehingga akar kuadrat bilangan negatif ditulis
+sqrt(-a) = i sqrt(a) untuk a positif. Bilangan kompleks berbentuk a + bi. Penjumlahan
+dan pengurangan dilakukan pada bagian real dan imajiner secara terpisah, perkalian
+memakai distributif dengan i\textasciicircum{}2 = -1, dan pembagian dilakukan dengan mengalikan
+pembilang dan penyebut dengan sekawan penyebut.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(a+bi)(a-bi)=a^2+b^2,\qquad \frac{a+bi}{c+di}=\frac{(a+bi)(c-di)}{c^2+d^2}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{6. Persamaan Kuadrat dan Persamaan Berbentuk Kuadrat}
+\begin{eulercomment}
+Persamaan kuadrat a x\textasciicircum{}2 + b x + c = 0 (a tidak nol) mempunyai akar-akar yang diberikan
+oleh rumus kuadrat (rumus abc). Diskriminan D = b\textasciicircum{}2 - 4ac menentukan jenis akar: D \textgreater{} 0
+dua akar real berbeda, D = 0 satu akar real (kembar), D \textless{} 0 dua akar imajiner
+(kompleks sekawan).
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Persamaan berbentuk kuadrat, misalnya x\textasciicircum{}4 - 3x\textasciicircum{}2 + 2 = 0 atau x - 3 sqrt(x) - 4 = 0,
+diselesaikan dengan substitusi u = x\textasciicircum{}2 atau u = sqrt(x) sehingga menjadi persamaan
+kuadrat dalam u. Setelah itu, nilai x dicari kembali dan solusi yang diperoleh harus
+diperiksa (terutama untuk persamaan dengan akar).
+
+
+\end{eulercomment}
+\eulersubheading{7. Pembagian Polinomial, Pembagian Sintetik, Teorema Sisa dan Teorema Faktor}
+\begin{eulercomment}
+Untuk polinomial P(x) dan pembagi d(x), terdapat hasil bagi Q(x) dan sisa R(x) dengan
+P(x) = d(x) Q(x) + R(x) dan derajat R lebih kecil daripada derajat d. Jika pembagi
+berbentuk x - c, pembagian dapat dilakukan dengan cara sintetik (Horner). Teorema
+Sisa: sisa pembagian P(x) oleh x - c adalah P(c). Teorema Faktor: x - c adalah faktor
+P(x) jika dan hanya jika P(c) = 0, yaitu c adalah akar (nol) polinomial tersebut.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+P(x)=(x-c)\,Q(x)+P(c)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{8. Grafik Fungsi}
+\begin{eulercomment}
+Grafik fungsi kuadrat f(x) = a x\textasciicircum{}2 + b x + c berbentuk parabola dengan titik puncak di
+x = -b/(2a); parabola terbuka ke atas jika a \textgreater{} 0 dan ke bawah jika a \textless{} 0. Titik potong
+dengan sumbu x adalah akar persamaan f(x) = 0. Grafik polinomial berderajat n memotong
+sumbu x paling banyak di n titik dan perilaku ujungnya ditentukan oleh suku berpangkat
+tertinggi. Fungsi rasional dapat memiliki asimtot tegak di akar penyebut (yang bukan
+akar pembilang) dan asimtot datar atau miring bergantung pada derajat pembilang dan
+penyebut.
+
+
+\begin{eulercomment}
+\eulerheading{Menggambar Kurva dan Grafik Fungsi dengan EMT}
+\begin{eulercomment}
+Perintah plot2d digunakan untuk menggambar grafik. Ekspresi diberikan dalam bentuk
+string dengan variabel x, diikuti batas interval. Parameter \textgreater{}points menggambar titik,
+\textgreater{}add menambahkan gambar ke grafik sebelumnya, dan grid=... mengatur kotak. Grafik pada
+dokumen Word dibuat dengan cara yang setara dengan perintah plot2d berikut.
+
+
+\end{eulercomment}
+\eulersubheading{Grafik 1: Fungsi kuadrat f(x) = x^2 - 2x - 15 (Latihan 3.2 No. 37)}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f(x)=x^2-2x-15=(x+3)(x-5)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("x^2-2*x-15",-5,7); ...
+>plot2d([-3,5,1],[0,0,-16],>points,>add,color=red); ...
+>labelbox("f(x)=x^2-2x-15"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom3&4Jihan25030630113-108.png}
+\begin{eulerprompt}
+>$&solve(x^2-2*x-15=0,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-3 , x=5 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Parabola terbuka ke atas karena a = 1 positif. Titik potong dengan sumbu x adalah (-3,
+0) dan (5, 0), sesuai akar yang diperoleh. Titik puncak berada di x = -b/(2a) = 1
+dengan nilai f(1) = -16, yaitu nilai minimum fungsi. Sumbu simetri parabola adalah
+garis x = 1.
+
+[Gambar] Grafik f(x) = x\textasciicircum{}2 - 2x - 15 beserta akar dan titik puncak.
+
+\end{eulercomment}
+\eulersubheading{Grafik 2: Polinomial derajat 4 (Latihan 4.3 No. 1)}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f(x)=x^4-6x^3+x^2+24x-20
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&factor(x^4-6*x^3+x^2+24*x-20)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(x-5\right)\,\left(x-2\right)\,\left(x-1\right)\,\left(x+2
+ \right)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("x^4-6*x^3+x^2+24*x-20",-3,6,-60,60); ...
+>plot2d([-2,1,2,5],[0,0,0,0],>points,>add,color=red):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom3&4Jihan25030630113-111.png}
+\begin{eulercomment}
+Faktorisasi menunjukkan empat akar real, yaitu -2, 1, 2, dan 5. Karena derajatnya
+genap dan koefisien utamanya positif, kedua ujung grafik naik ke atas. Grafik memotong
+sumbu x tepat di keempat akar tersebut. Hasil ini sesuai dengan Teorema Faktor: x - 2
+adalah faktor, sedangkan x + 1 dan x + 5 bukan faktor (lihat Soal 1 pada Latihan 4.3
+di bawah).
+
+[Gambar] Grafik f(x) = x\textasciicircum{}4 - 6x\textasciicircum{}3 + x\textasciicircum{}2 + 24x - 20 dengan empat akar real.
+
+\end{eulercomment}
+\eulersubheading{Grafik 3: Fungsi rasional (Latihan R.6 No. 39)}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+g(x)=\frac{x}{x^2-x-20}=\frac{x}{(x-5)(x+4)}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("x/(x^2-x-20)",-8,9,-6,6):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom3&4Jihan25030630113-112.png}
+\begin{eulercomment}
+Penyebut bernilai nol di x = -4 dan x = 5, sehingga grafik memiliki dua asimtot tegak
+di garis x = -4 dan x = 5 dan fungsi tidak terdefinisi di sana (domain: semua bilangan
+real kecuali -4 dan 5). Karena derajat pembilang lebih kecil daripada derajat
+penyebut, asimtot datarnya adalah y = 0. Grafik memotong sumbu di titik asal (0, 0).
+Pada gambar di bawah, tepi gambar dibatasi pada -6 \textless{}= y \textless{}= 6 agar bentuk di dekat
+asimtot tetap terbaca.
+
+[Gambar] Grafik g(x) = x/(x\textasciicircum{}2 - x - 20) dengan asimtot tegak x = -4 dan x = 5.
+
+\end{eulercomment}
+\eulersubheading{Grafik 4: Persamaan berbentuk kuadrat (Latihan 3.2 No. 79)}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+h(x)=x^4-3x^2+2=(x^2-1)(x^2-2)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("x^4-3*x^2+2",-2,2); ...
+>plot2d([-sqrt(2),-1,1,sqrt(2)],[0,0,0,0],>points,>add,color=red):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom3&4Jihan25030630113-113.png}
+\begin{eulercomment}
+Dengan substitusi u = x\textasciicircum{}2 diperoleh u\textasciicircum{}2 - 3u + 2 = 0, sehingga u = 1 atau u = 2. Jadi
+x = -1, 1, -sqrt(2), sqrt(2). Grafik h(x) simetris terhadap sumbu y (fungsi genap) dan
+memotong sumbu x di keempat titik tersebut. Terdapat maksimum lokal di x = 0 dengan
+nilai 2, serta dua minimum di x = +-sqrt(3/2) (sekitar +-1,225) dengan nilai -1/4.
+
+[Gambar] Grafik h(x) = x\textasciicircum{}4 - 3x\textasciicircum{}2 + 2 dengan empat akar real.
+
+\end{eulercomment}
+\eulersubheading{Grafik 5: Tabungan bulanan (Latihan R.2 No. 97)}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+S(t)=250\cdot\frac{\left(1+\frac{0.05}{12}\right)^{12t}-1}{\frac{0.05}{12}}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>t=0:1:27; S=250*((1+0.05/12)^(12*t)-1)/(0.05/12); ...
+>plot2d(t,S,>points); plot2d(t,S,>add):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom3&4Jihan25030630113-114.png}
+\begin{eulercomment}
+Grafik menunjukkan pertumbuhan tabungan selama 27 tahun dengan setoran 250 per bulan
+dan bunga 5\% per tahun yang dimajemukkan bulanan. Kurvanya naik dan melengkung ke atas
+(cembung) karena pertumbuhan eksponensial: bunga dihitung dari saldo yang terus
+bertambah. Pada t = 27 saldo mencapai sekitar 170.797,30, sedangkan total setoran
+hanya 250 x 12 x 27 = 81.000.
+
+[Gambar] Pertumbuhan tabungan S(t) untuk setoran bulanan 250 dengan bunga 5\% per
+tahun.
+
+\begin{eulercomment}
+\eulerheading{Penyelesaian Soal-soal Latihan Aljabar dengan EMT}
+\begin{eulercomment}
+Berikut penyelesaian soal-soal Aljabar yang Anda blok pada berkas
+AlgebraExcercises.pdf. Dari setiap latihan dipilih sedikitnya lima soal. Hasil
+simbolik ditampilkan dengan format LaTeX memakai \textdollar{}\&. Perintah perlu dijalankan satu
+per satu di EMT untuk memastikan tampilan yang sama pada versi EMT Anda.
+
+
+\end{eulercomment}
+\eulersubheading{Latihan R.2: Eksponen, Notasi Ilmiah, dan Urutan Operasi}
+\begin{eulercomment}
+Soal 49. Sederhanakan bentuk berikut.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\left(\frac{24a^{10}b^{-8}c^{7}}{12a^{6}b^{-3}c^{5}}\right)^{-5}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&((24*a^10*b^(-8)*c^7)/(12*a^6*b^(-3)*c^5))^(-5)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{b^{25}}{32\,a^{20}\,c^{10}}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Bagian dalam kurung disederhanakan menjadi 2a\textasciicircum{}4 c\textasciicircum{}2 / b\textasciicircum{}5 (koefisien 24/12 = 2,
+a\textasciicircum{}(10-6), b\textasciicircum{}(-8+3) = b\textasciicircum{}(-5), c\textasciicircum{}(7-5)). Pangkat -5 dikenakan pada setiap faktor: 2\textasciicircum{}(-5)
+= 1/32, a\textasciicircum{}(-20), b\textasciicircum{}(25), c\textasciicircum{}(-10).
+
+Soal 50. Sederhanakan bentuk berikut.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\left(\frac{125p^{12}q^{-14}r^{22}}{25p^{8}q^{6}r^{-15}}\right)^{-4}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&((125*p^12*q^(-14)*r^22)/(25*p^8*q^6*r^(-15)))^(-4)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{q^{80}}{625\,p^{16}\,r^{148}}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Bagian dalam kurung menjadi 5 p\textasciicircum{}4 q\textasciicircum{}(-20) r\textasciicircum{}37. Dengan pangkat -4 diperoleh 5\textasciicircum{}(-4)
+p\textasciicircum{}(-16) q\textasciicircum{}80 r\textasciicircum{}(-148), yaitu q\textasciicircum{}80/(625 p\textasciicircum{}16 r\textasciicircum{}148).
+
+Soal 90. Hitunglah.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+2^{6}\cdot 2^{-3}\div 2^{10}\div 2^{-8}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>2^6*2^(-3)/2^10/2^(-8)
+\end{eulerprompt}
+\begin{euleroutput}
+         2.00 
+\end{euleroutput}
+\begin{eulercomment}
+Karena operasi dikerjakan dari kiri ke kanan: 2\textasciicircum{}6 x 2\textasciicircum{}(-3) = 2\textasciicircum{}3 = 8, lalu dibagi 2\textasciicircum{}10
+menjadi 2\textasciicircum{}(-7), lalu dibagi 2\textasciicircum{}(-8) menjadi 2\textasciicircum{}1 = 2.
+
+Soal 91. Hitunglah.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{4(8-6)^2-4\cdot 3+2\cdot 8}{3^1+19^0}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>(4*(8-6)^2-4*3+2*8)/(3^1+19^0)
+\end{eulerprompt}
+\begin{euleroutput}
+         5.00 
+\end{euleroutput}
+\begin{eulercomment}
+Pembilang: 4(2)\textasciicircum{}2 - 12 + 16 = 16 - 12 + 16 = 20. Penyebut: 3 + 1 = 4. Hasilnya 20/4 =
+5.
+
+Soal 92. Hitunglah.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{[4(8-6)^2+4](3-2\cdot 8)}{2^2(2^3+5)}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>((4*(8-6)^2+4)*(3-2*8))/(2^2*(2^3+5))
+\end{eulerprompt}
+\begin{euleroutput}
+        -5.00 
+\end{euleroutput}
+\begin{eulercomment}
+Pembilang: (16 + 4)(3 - 16) = 20 x (-13) = -260. Penyebut: 4 x 13 = 52. Hasilnya
+-260/52 = -5.
+
+Soal 97. James menabung 250 setiap bulan dengan bunga 5\% per tahun (majemuk bulanan)
+selama 27 tahun. Hitung saldo akhirnya.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+S=P\cdot\frac{\left(1+\frac{r}{12}\right)^{12t}-1}{\frac{r}{12}},\quad P=250,\ r=0.05,\ t=27
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>P=250; r=0.05; t=27; S=P*((1+r/12)^(12*t)-1)/(r/12)
+\end{eulerprompt}
+\begin{euleroutput}
+    170797.30 
+\end{euleroutput}
+\begin{eulercomment}
+Saldo yang terkumpul adalah sekitar 170.797,30. Jika dibulatkan ke sen, hasilnya
+170797.30.
+
+Soal 98. Kayla menabung 100 setiap bulan dengan bunga 4\% per tahun (majemuk bulanan)
+dari usia 25 sampai 65 tahun (t = 40). Hitung saldo akhirnya.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+P=100,\ r=0.04,\ t=40
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>P=100; r=0.04; t=40; P*((1+r/12)^(12*t)-1)/(r/12)
+\end{eulerprompt}
+\begin{euleroutput}
+    118196.13 
+\end{euleroutput}
+\begin{eulercomment}
+Saldo akhirnya sekitar 118.196,13, sedangkan total setoran hanya 100 x 480 = 48.000.
+
+Soal 99. Berapa setoran bulanan agar tabungan mencapai 120.000 setelah 18 tahun dengan
+bunga 3\% per tahun (majemuk bulanan)?
+\end{eulercomment}
+\begin{eulerformula}
+\[
+S=120000,\ r=0.03,\ t=18,\quad P=\frac{S\cdot\frac{r}{12}}{\left(1+\frac{r}{12}\right)^{12t}-1}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>S=120000; r=0.03; t=18; P=S*(r/12)/((1+r/12)^(12*t)-1)
+\end{eulerprompt}
+\begin{euleroutput}
+       419.67 
+\end{euleroutput}
+\begin{eulercomment}
+Rumus tabungan diselesaikan untuk P. Setoran yang diperlukan sekitar 419,67 per bulan.
+
+
+\end{eulercomment}
+\eulersubheading{Latihan R.3: Operasi pada Polinomial}
+\begin{eulercomment}
+Soal 12. Kurangkan polinomial.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(2x^4-3x^2+7x)-(5x^3+2x^2-3x+5)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&expand((2*x^4-3*x^2+7*x)-(5*x^3+2*x^2-3*x+5))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+2\,x^4-5\,x^3-5\,x^2+10\,x-5
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Tanda minus dibagikan ke setiap suku polinomial kedua, kemudian suku-suku sejenis
+digabung: -3x\textasciicircum{}2 - 2x\textasciicircum{}2 = -5x\textasciicircum{}2 dan 7x + 3x = 10x.
+
+Soal 17. Kalikan polinomial.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(a-b)(2a^3-ab+3b^2)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&expand((a-b)*(2*a^3-a*b+3*b^2))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+-3\,b^3+4\,a\,b^2-2\,a^3\,b-a^2\,b+2\,a^4
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Setiap suku pada (a - b) dikalikan ke tiga suku polinomial kedua, lalu suku sejenis
+digabung: 3ab\textasciicircum{}2 dan ab\textasciicircum{}2 menjadi 4ab\textasciicircum{}2.
+
+Soal 35. Kuadratkan binomial.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(2x^2-3y)^2
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&expand((2*x^2-3*y)^2)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+9\,y^2-12\,x^2\,y+4\,x^4
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Memakai (A - B)\textasciicircum{}2 = A\textasciicircum{}2 - 2AB + B\textasciicircum{}2 dengan A = 2x\textasciicircum{}2 dan B = 3y.
+
+Soal 43. Kalikan.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(2x+3y+4)(2x+3y-4)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&expand((2*x+3*y+4)*(2*x+3*y-4))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+9\,y^2+12\,x\,y+4\,x^2-16
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Berbentuk (A + 4)(A - 4) dengan A = 2x + 3y, sehingga hasilnya A\textasciicircum{}2 - 16 = 4x\textasciicircum{}2 + 12xy
++ 9y\textasciicircum{}2 - 16.
+
+Soal 45. Kalikan.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(x+1)(x-1)(x^2+1)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&expand((x+1)*(x-1)*(x^2+1))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+x^4-1
+\]
+\end{eulerformula}
+\begin{eulercomment}
+(x + 1)(x - 1) = x\textasciicircum{}2 - 1, kemudian (x\textasciicircum{}2 - 1)(x\textasciicircum{}2 + 1) = x\textasciicircum{}4 - 1.
+
+Soal 46. Kalikan.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(y-2)(y+2)(y^2+4)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&expand((y-2)*(y+2)*(y^2+4))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+y^4-16
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dengan cara yang sama: (y\textasciicircum{}2 - 4)(y\textasciicircum{}2 + 4) = y\textasciicircum{}4 - 16.
+
+
+\end{eulercomment}
+\eulersubheading{Latihan R.4: Faktorisasi}
+\begin{eulercomment}
+Soal 31. Faktorkan.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y^4-9y^3+14y^2
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&factor(y^4-9*y^3+14*y^2)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(y-7\right)\,\left(y-2\right)\,y^2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Faktor persekutuan y\textasciicircum{}2 dikeluarkan, sisanya y\textasciicircum{}2 - 9y + 14 = (y - 2)(y - 7) karena -2 x
+-7 = 14 dan -2 + (-7) = -9.
+
+Soal 37. Faktorkan.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+12x^2+11x+2
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&factor(12*x^2+11*x+2)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(3\,x+2\right)\,\left(4\,x+1\right)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Trinomial dengan koefisien utama bukan 1. Pasangan yang cocok adalah (3x + 2)(4x + 1):
+suku tengah 3x + 8x = 11x.
+
+Soal 54. Faktorkan selisih kuadrat.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+5x^2y-5yz^4
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&factor(5*x^2*y-5*y*z^4)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+-5\,y\,\left(z^2-x\right)\,\left(z^2+x\right)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Faktor persekutuan 5y dikeluarkan, lalu x\textasciicircum{}2 - z\textasciicircum{}4 = (x - z\textasciicircum{}2)(x + z\textasciicircum{}2) sebagai selisih
+kuadrat.
+
+Soal 67. Faktorkan jumlah kubik.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^3+64
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&factor(x^3+64)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(x+4\right)\,\left(x^2-4\,x+16\right)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Memakai A\textasciicircum{}3 + B\textasciicircum{}3 = (A + B)(A\textasciicircum{}2 - AB + B\textasciicircum{}2) dengan A = x dan B = 4. Faktor kuadratnya
+tidak dapat difaktorkan lagi atas bilangan real.
+
+Soal 73. Faktorkan selisih kubik.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+3a^5-24a^2
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&factor(3*a^5-24*a^2)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+3\,\left(a-2\right)\,a^2\,\left(a^2+2\,a+4\right)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Faktor persekutuan 3a\textasciicircum{}2 dikeluarkan sehingga tersisa a\textasciicircum{}3 - 8 = (a - 2)(a\textasciicircum{}2 + 2a + 4).
+
+Soal 107. Faktorkan dengan pengelompokan.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y^3-3y^2-4y+12
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&factor(y^3-3*y^2-4*y+12)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(y-3\right)\,\left(y-2\right)\,\left(y+2\right)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+y\textasciicircum{}2(y - 3) - 4(y - 3) = (y - 3)(y\textasciicircum{}2 - 4) = (y - 3)(y - 2)(y + 2).
+
+Soal 118. Faktorkan.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^4-37x^2+36
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&factor(x^4-37*x^2+36)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(x-6\right)\,\left(x-1\right)\,\left(x+1\right)\,\left(x+6
+ \right)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dengan u = x\textasciicircum{}2: u\textasciicircum{}2 - 37u + 36 = (u - 1)(u - 36), sehingga (x\textasciicircum{}2 - 1)(x\textasciicircum{}2 - 36) = (x -
+1)(x + 1)(x - 6)(x + 6).
+
+Soal 132. Faktorkan.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+6(2p+q)^2-5(2p+q)-25
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&factor(6*(2*p+q)^2-5*(2*p+q)-25)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(2\,q+4\,p-5\right)\,\left(3\,q+6\,p+5\right)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dengan u = 2p + q: 6u\textasciicircum{}2 - 5u - 25 = (2u - 5)(3u + 5). Substitusi kembali menghasilkan
+(4p + 2q - 5)(6p + 3q + 5).
+
+
+\end{eulercomment}
+\eulersubheading{Latihan R.6: Ekspresi Rasional}
+\begin{eulercomment}
+Soal 19. Kalikan dan sederhanakan.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{x^2+2x-35}{3x^3-2x^2}\cdot\frac{9x^3-4x}{7x+49}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&factor(ratsimp((x^2+2*x-35)/(3*x^3-2*x^2)*(9*x^3-4*x)/(7*x+49)))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{\left(x-5\right)\,\left(3\,x+2\right)}{7\,x}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Setiap pembilang dan penyebut difaktorkan: (x + 7)(x - 5), x\textasciicircum{}2(3x - 2), x(3x - 2)(3x +
+2), 7(x + 7). Faktor (x + 7), x, dan (3x - 2) saling meniadakan, tersisa (x - 5)(3x +
+2)/(7x).
+
+Soal 21. Kalikan dan sederhanakan.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{a^2-a-6}{a^2-7a+12}\cdot\frac{a^2-2a-8}{a^2-3a-10}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&factor(ratsimp((a^2-a-6)/(a^2-7*a+12)*(a^2-2*a-8)/(a^2-3*a-10)))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{a+2}{a-5}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Faktor: (a - 3)(a + 2), (a - 3)(a - 4), (a - 4)(a + 2), (a - 5)(a + 2). Setelah faktor
+yang sama dicoret tersisa (a + 2)/(a - 5).
+
+Soal 26. Bagi dan sederhanakan.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{a^2-a-2}{a^2-a-6}\div\frac{a^2-2a}{2a+a^2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&factor(ratsimp((a^2-a-2)/(a^2-a-6)/((a^2-2*a)/(2*a+a^2))))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{a+1}{a-3}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pembagian diubah menjadi perkalian dengan kebalikan. Setelah difaktorkan dan dicoret
+diperoleh (a + 1)/(a - 3).
+
+Soal 29. Bagi dan sederhanakan.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{(x-y)^2-z^2}{(x+y)^2-z^2}\div\frac{x-y+z}{x+y-z}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&factor(ratsimp(((x-y)^2-z^2)/((x+y)^2-z^2)/((x-y+z)/(x+y-z))))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{-z-y+x}{z+y+x}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Selisih kuadrat: (x - y)\textasciicircum{}2 - z\textasciicircum{}2 = (x - y - z)(x - y + z) dan (x + y)\textasciicircum{}2 - z\textasciicircum{}2 = (x + y
+- z)(x + y + z). Faktor (x - y + z) dan (x + y - z) saling meniadakan.
+
+Soal 39. Kurangkan dan sederhanakan.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{y}{y^2-y-20}-\frac{2}{y+4}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&factor(ratsimp(y/(y^2-y-20)-2/(y+4)))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{10-y}{\left(y-5\right)\,\left(y+4\right)}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Penyebut pertama (y - 5)(y + 4), jadi KPK-nya (y - 5)(y + 4). Pembilang: y - 2(y - 5)
+= -y + 10 = -(y - 10).
+
+Soal 41. Jumlahkan dan sederhanakan.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{3}{x+y}+\frac{x-5y}{x^2-y^2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&factor(ratsimp(3/(x+y)+(x-5*y)/(x^2-y^2)))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{4\,\left(2\,y-x\right)}{\left(y-x\right)\,\left(y+x\right)}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+KPK penyebut adalah (x + y)(x - y). Pembilang: 3(x - y) + (x - 5y) = 4x - 8y = 4(x -
+2y).
+
+
+\end{eulercomment}
+\eulersubheading{Latihan 3.1: Bilangan Kompleks}
+\begin{eulercomment}
+Soal 11. Jumlahkan dan tulis dalam bentuk a + bi.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(-5+3i)+(7+8i)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&(-5+3*I)+(7+8*I)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+11\,i+2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Bagian real: -5 + 7 = 2. Bagian imajiner: 3 + 8 = 11.
+
+Soal 19. Jumlahkan dan tulis dalam bentuk a + bi.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\left(3+\sqrt{-16}\right)+\left(2+\sqrt{-25}\right)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&(3+sqrt(-16))+(2+sqrt(-25))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+9\,i+5
+\]
+\end{eulerformula}
+\begin{eulercomment}
+sqrt(-16) = 4i dan sqrt(-25) = 5i, sehingga hasilnya (3 + 2) + (4 + 5)i.
+
+Soal 31. Kalikan.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\sqrt{-4}\cdot\sqrt{-36}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&sqrt(-4)*sqrt(-36)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+-12
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Ubah ke bentuk i terlebih dahulu: (2i)(6i) = 12 i\textasciicircum{}2 = -12. Perhatikan bahwa sqrt(-4) x
+sqrt(-36) tidak sama dengan sqrt(144) = 12.
+
+Soal 35. Kalikan.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+7i(2-5i)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&expand(7*I*(2-5*I))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+14\,i+35
+\]
+\end{eulerformula}
+\begin{eulercomment}
+7i x 2 = 14i dan 7i x (-5i) = -35 i\textasciicircum{}2 = 35, jadi hasilnya 35 + 14i.
+
+Soal 37. Kalikan.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+-2i(-8+3i)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&expand(-2*I*(-8+3*I))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+16\,i+6
+\]
+\end{eulerformula}
+\begin{eulercomment}
+(-2i)(-8) = 16i dan (-2i)(3i) = -6 i\textasciicircum{}2 = 6, jadi hasilnya 6 + 16i.
+
+Soal Contoh 6 (pembagian). Bagilah 2 - 5i dengan 1 - 6i.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{2-5i}{1-6i}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&rectform((2-5*I)/(1-6*I))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{7\,i}{37}+\frac{32}{37}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pembilang dan penyebut dikalikan sekawan penyebut 1 + 6i. Penyebut menjadi 1 + 36 = 37
+dan pembilang 2 + 12i - 5i + 30 = 32 + 7i.
+
+
+\end{eulercomment}
+\eulersubheading{Latihan 3.2: Rumus Kuadrat dan Persamaan Berbentuk Kuadrat}
+\begin{eulercomment}
+Soal 37. Selesaikan dengan rumus kuadrat.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2-2x=15
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&solve(x^2-2*x=15,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-3 , x=5 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Bentuk baku x\textasciicircum{}2 - 2x - 15 = 0 dengan a = 1, b = -2, c = -15. Diskriminan D = 4 + 60 =
+64 sehingga x = (2 +- 8)/2 = 5 atau -3.
+
+Soal 39. Selesaikan dengan rumus kuadrat.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+5m^2+3m=2
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&solve(5*m^2+3*m=2,m)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ m=\frac{2}{5} , m=-1 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Bentuk baku 5m\textasciicircum{}2 + 3m - 2 = 0, D = 9 + 40 = 49, sehingga m = (-3 +- 7)/10 = 2/5 atau
+-1.
+
+Soal 43. Selesaikan dengan rumus kuadrat.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2+x+2=0
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&solve(x^2+x+2=0,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=\frac{-\sqrt{7}\,i-1}{2} , x=\frac{\sqrt{7}\,i-1}{2}
+  \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+D = 1 - 8 = -7 \textless{} 0, sehingga terdapat dua akar imajiner sekawan: x = (-1 +- i
+sqrt(7))/2.
+
+Soal 49. Selesaikan dengan rumus kuadrat.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2-8x+5=0
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&solve(x^2-8*x+5=0,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=4-\sqrt{11} , x=\sqrt{11}+4 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+D = 64 - 20 = 44 sehingga x = (8 +- 2 sqrt(11))/2 = 4 +- sqrt(11). Nilai numeriknya
+kira-kira 0,683 dan 7,317.
+
+\end{eulercomment}
+\begin{eulerprompt}
+>$&float(solve(x^2-8*x+5=0,x))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=0.6833752096446002 , x=7.3166247903554 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal 53. Selesaikan dengan rumus kuadrat.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+2x^2+1=5x
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&solve(2*x^2+1=5*x,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=\frac{5-\sqrt{17}}{4} , x=\frac{\sqrt{17}+5}{4} \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Bentuk baku 2x\textasciicircum{}2 - 5x + 1 = 0, D = 25 - 8 = 17 sehingga x = (5 +- sqrt(17))/4.
+
+Soal 79. Selesaikan persamaan berbentuk kuadrat.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^4-3x^2+2=0
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&solve(x^4-3*x^2+2=0,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-\sqrt{2} , x=\sqrt{2} , x=-1 , x=1 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dengan u = x\textasciicircum{}2 diperoleh u\textasciicircum{}2 - 3u + 2 = 0 sehingga u = 1 atau u = 2, dan x = +-1 atau
+x = +-sqrt(2).
+
+Soal 83. Selesaikan persamaan berbentuk kuadrat.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y^4+4y^2-5=0
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&solve(y^4+4*y^2-5=0,y)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ y=-1 , y=1 , y=-\sqrt{5}\,i , y=\sqrt{5}\,i \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dengan u = y\textasciicircum{}2: u\textasciicircum{}2 + 4u - 5 = (u + 5)(u - 1) = 0 sehingga u = 1 (y = +-1) atau u = -5
+(y = +-i sqrt(5)).
+
+Soal 85. Selesaikan dengan substitusi u = sqrt(x).
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x-3\sqrt{x}-4=0
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&solve(u^2-3*u-4=0,u)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ u=4 , u=-1 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Nilai u = sqrt(x) tidak boleh negatif, sehingga u = -1 ditolak. Dari u = 4 diperoleh x
+= 16. Pemeriksaan di bawah menunjukkan x = 16 memenuhi persamaan.
+
+\end{eulercomment}
+\begin{eulerprompt}
+>x=16; x-3*sqrt(x)-4
+\end{eulerprompt}
+\begin{euleroutput}
+         0.00 
+\end{euleroutput}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{Latihan 4.3: Pembagian Polinomial dan Teorema Sisa/Faktor}
+\begin{eulercomment}
+Soal 11. Gunakan pembagian sintetik untuk mencari hasil bagi dan sisa.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(2x^4+7x^3+x-12)\div(x+3)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&divide(2*x^4+7*x^3+x-12,x+3,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ 2\,x^3+x^2-3\,x+10 , -42 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pembagian oleh x - (-3) memakai c = -3 pada koefisien 2, 7, 0, 1, -12. Hasil bagi 2x\textasciicircum{}3
++ x\textasciicircum{}2 - 3x + 10 dan sisa -42. Sisa tidak nol, jadi x + 3 bukan faktor.
+
+Soal 12. Gunakan pembagian sintetik.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(x^3-7x^2+13x+3)\div(x-2)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&divide(x^3-7*x^2+13*x+3,x-2,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x^2-5\,x+3 , 9 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dengan c = 2 pada koefisien 1, -7, 13, 3 diperoleh hasil bagi x\textasciicircum{}2 - 5x + 3 dan sisa 9.
+
+Soal 15. Gunakan pembagian sintetik.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(3x^3-x^2+4x-10)\div(x+1)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&divide(3*x^3-x^2+4*x-10,x+1,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ 3\,x^2-4\,x+8 , -18 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dengan c = -1 diperoleh hasil bagi 3x\textasciicircum{}2 - 4x + 8 dan sisa -18.
+
+Soal 23. Hitung f(1), f(-2), dan f(3) dengan Teorema Sisa untuk f(x) = x\textasciicircum{}3 - 6x\textasciicircum{}2 +
+11x - 6.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f(x)=x^3-6x^2+11x-6
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function f(x) &= x^3-6*x^2+11*x-6;
+>f(1), f(-2), f(3)
+\end{eulerprompt}
+\begin{euleroutput}
+         0.00 
+       -60.00 
+         0.00 
+\end{euleroutput}
+\begin{eulercomment}
+Menurut Teorema Sisa, nilai f(c) sama dengan sisa pembagian f(x) oleh x - c. Karena
+f(1) = 0 dan f(3) = 0, maka x - 1 dan x - 3 adalah faktor f(x). Faktorisasi lengkapnya
+adalah (x - 1)(x - 2)(x - 3).
+
+\end{eulercomment}
+\begin{eulerprompt}
+>$&factor(f(x))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(x-3\right)\,\left(x-2\right)\,\left(x-1\right)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal 26. Hitung f(-10), f(2), dan f(3) untuk f(x) = 2x\textasciicircum{}4 + x\textasciicircum{}2 - 10x + 1.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f(x)=2x^4+x^2-10x+1
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function f(x) &= 2*x^4+x^2-10*x+1;
+>f(-10), f(2), f(3)
+\end{eulerprompt}
+\begin{euleroutput}
+     20201.00 
+        17.00 
+       142.00 
+\end{euleroutput}
+\begin{eulercomment}
+Nilai-nilai ini juga merupakan sisa pembagian f(x) oleh x + 10, x - 2, dan x - 3.
+Penghitungan langsung: f(-10) = 20000 + 100 + 100 + 1 = 20201.
+
+Soal 1. Periksa apakah x + 1, x - 2, dan x + 5 faktor dari f(x) = x\textasciicircum{}4 - 6x\textasciicircum{}3 + x\textasciicircum{}2 +
+24x - 20.
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f(x)=x^4-6x^3+x^2+24x-20
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&divide(x^4-6*x^3+x^2+24*x-20,x+1,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x^3-7\,x^2+8\,x+16 , -36 \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&divide(x^4-6*x^3+x^2+24*x-20,x-2,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x^3-4\,x^2-7\,x+10 , 0 \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&divide(x^4-6*x^3+x^2+24*x-20,x+5,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x^3-11\,x^2+56\,x-256 , 1260 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hanya pembagian oleh x - 2 yang bersisa 0, sehingga hanya x - 2 yang merupakan faktor.
+Sisa -36 dan 1260 menunjukkan bahwa x + 1 dan x + 5 bukan faktor. Hasil bagi x\textasciicircum{}3 -
+4x\textasciicircum{}2 - 7x + 10 selanjutnya difaktorkan menjadi (x - 5)(x - 1)(x + 2), yang cocok
+dengan Grafik 2.
+
+\end{eulercomment}
+\end{eulernotebook}
+\end{document}
