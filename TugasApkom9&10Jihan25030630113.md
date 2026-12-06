@@ -1,4 +1,5 @@
-﻿# TugasApkom9&10Jihan25030630113
+{% raw %}
+ # TugasApkom9&10Jihan25030630113
 ## Ringkasan sintaks EMT yang sering dipakai
 
 Sintaks | Fungsi function f(x) := rumus | Fungsi numerik; dihitung
@@ -3104,5 +3105,5 @@ Buku Calculus and Its Applications (Bittinger) belum dikutip karena halamannya b
 
 
 Kode pada bagian Latihan, Pelengkap, dan Contoh Tambahan adalah kode baru. Nilai hasilnya sudah dicek silang dengan perhitungan terpisah, tetapi perintah gambar tiga dimensi, random, ode2/ic1, dan kontur (level=) sebaiknya dijalankan dan disesuaikan dengan versi EMT Anda.
-
+{% endraw %}
 
